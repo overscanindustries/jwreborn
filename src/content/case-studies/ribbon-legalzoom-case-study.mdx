@@ -1,10 +1,10 @@
 ---
 title: "Validating a freemium strategy for LegalZoom's core product"
 seoDescription: "0 to 1 product design case study for LegalZoom’s Ribbon experiment, validating freemium business formation demand without building production infrastructure."
-subtitle: "A 0 to 1 product strategy case study validating freemium business formation for LegalZoom."
+subtitle: "How a four-week Wizard of Oz test proved buyers would trust a free, unknown brand to form an LLC."
 client: "LegalZoom"
 extraImage: "/images/screenshot-ribbon-light.png"
-extraImageAlt: "Ribbon app screens"
+extraImageAlt: "Ribbon responsive landing page and mobile business-formation flow"
 extraImageWidth: "100%"
 thumbnail: "/images/block-legalzoom.png"
 banner: "/images/case-studies/banner-ribbon.png"
@@ -13,7 +13,7 @@ featured: true
 highlight: "Validating a freemium strategy for LegalZoom's core product"
 logo: "/images/logo-legalzoom.svg"
 goal: "Test whether freemium could work for business formation"
-responsibilities: "UX design, product scoping, rapid experimentation"
+responsibilities: "UX design, Product scoping, Rapid experimentation"
 duration: "4 weeks"
 accentColor: "#AC5DE0"
 showHeroWash: false
@@ -29,9 +29,9 @@ import BoxesAndArrows from '../../components/BoxesAndArrows.astro';
 
 ## Summary
 
-LegalZoom is a $5B legal technology leader that has formed over 3.7M businesses since launch. With nearly half its revenue coming from business formation at $79+, leadership needed to know: would anyone choose free formation from an unknown brand? And could we even test that without a multi-month engineering effort?
+LegalZoom is a $5B legal technology leader that has formed over 3.7M businesses, with nearly half its revenue tied to paid business formation.
 
-I led UX for Ribbon, a stealth startup created to answer these questions. When leadership pushed for a full-featured clone of LegalZoom, I advocated for something simpler: a lightweight capture flow with human-powered fulfillment behind the scenes. This scoping decision let us validate demand without touching legacy systems. The project's success led to my promotion from Lead to Principal Designer.
+I led UX for Ribbon, a four-week stealth experiment testing whether people would form an LLC for free through an unknown brand. Instead of building backend filing infrastructure, we paired a lightweight front end with human fulfillment behind the scenes.
 
 <EnhancedOutcomeGrid 
   outcomes={[
@@ -51,7 +51,7 @@ I led UX for Ribbon, a stealth startup created to answer these questions. When l
 />
 
 <FeaturedQuote
-  quote="Josh wears many hats -- experience design, product ideation, software expert, UI designer, and even developer -- and is able to communicate and execute complex ideas clearly and consistently."
+  quote="Josh wears many hats (experience design, product ideation, software expert, UI designer, and even developer) and is able to communicate and execute complex ideas clearly and consistently."
   authorName="JC Casas"
   authorTitle="UX Design Director at LegalZoom"
   authorImage="/images/portrait-jc.jpeg"
@@ -61,40 +61,40 @@ I led UX for Ribbon, a stealth startup created to answer these questions. When l
 
 ### The business question
 
-LegalZoom charged $79+ for business formation. Competitors were racing to the bottom. Leadership wondered if freemium could work, but couldn't risk testing it on the core product.
+LegalZoom charged $79+ for business formation while competitors were dropping prices toward free. Leadership wanted to know if freemium could work, but testing $0 pricing on the core brand risked cannibalizing half of company revenue.
 
-The challenge wasn't just strategic. Fifteen years of legacy systems meant any real experiment would require months of engineering work just to stand up a new pricing model.
+Fifteen years of legacy filing systems created a second hurdle: standing up a new pricing model inside LegalZoom would take months of backend work before we learned a thing.
 
 ### The opportunity
 
-Enter Ribbon: a stealth startup with permission to test what seemed unthinkable. Separate brand, separate traffic, no risk of cannibalization. Our mission was simple: prove whether demand exists at $0 from an unknown brand.
+LegalZoom spun up Ribbon as a separate stealth brand with its own ad traffic and zero risk to the core business. That gave us a clean sandbox to measure real demand at $0 without leaning on the LegalZoom name.
 
 ![Competitive landscape chart plotting business formation services on cost vs. value axes, with LegalZoom in the high-cost quadrant and Ribbon positioned at low cost, high value](/images/case-studies/ribbon-target-market.png)
 ### My role
 
-As Lead Designer, I partnered with VPs of Marketing, Creative, and UX on product strategy. I worked alongside a Product Designer to develop the experience and visual identity. My most significant contribution was pushing back on the initial scope to get us to learning faster.
+As Lead Designer, I partnered with VPs of Marketing, Creative, and UX on product strategy and scoping, and worked alongside a Product Designer on the UI and brand identity.
 
 ## The scoping decision
 
 ### The original plan
 
-Leadership wanted to build a near-complete replica of LegalZoom's formation flow. This would have required integrating with the same legacy fulfillment systems, the same state-by-state filing logic, the same complex question sequences. We'd be months away from learning anything.
+Leadership initially proposed building a near-complete clone of LegalZoom's formation flow, wired into the same backend filing logic, state-by-state rules, and long question trees. That build would have kept us two quarters away from talking to a single real buyer.
 
 ### The question I asked
 
-We weren't trying to build a sustainable product. We were trying to answer one question: *will people form businesses through an unknown brand if it's free?*
+Before writing any filing code, we only needed to answer one question: *will people form businesses through an unknown brand if it's free?*
 
-I advocated for a Wizard of Oz approach. Make the experience feel real to users, but handle the complexity through humans rather than systems.
+I talked leadership out of the full clone and pitched a Wizard of Oz test instead: build a real front-end experience for customers, and let humans handle the messy filing work behind the curtain.
 
 ### The solution
 
-Instead of automating everything, we designed a simple capture flow:
+Instead of automating fulfillment up front, we built a short capture flow:
 
-- User answers about 10 questions
-- We collect their information and intent
-- A fulfillment partner calls them to finalize the details and complete the filing
+- Customer answers roughly 10 questions
+- We capture their business details and intent
+- A fulfillment partner calls them to finalize details and complete the state filing
 
-To users, it looked like a real product. Behind the scenes, we'd built just enough to get signal on demand without touching legacy infrastructure.
+To buyers, Ribbon worked like a real service. Behind the scenes, we launched in four weeks without touching LegalZoom's backend.
 
 ![Ribbon landing page on desktop and mobile showing the Start your business headline, free formation CTA, How it works section with three steps, and the colorful wave brand element](/images/case-studies/ribbon-responsive.png)
 
@@ -102,7 +102,7 @@ To users, it looked like a real product. Behind the scenes, we'd built just enou
 
 ### Creating the experience
 
-We developed a design system called Thread to enable rapid iteration. The visual design balanced playfulness with professionalism. Business formation should feel accessible, not intimidating.
+We built a lightweight design system called Thread so we could assemble and tweak screens in days. Visually, we kept it approachable without looking cheap.
 
 The capture flow started with a single friendly question: "Where do you want to form your business?" Each step after that was designed to feel conversational rather than bureaucratic.
 
@@ -110,7 +110,7 @@ The capture flow started with a single friendly question: "Where do you want to 
 
 ### Building trust for an unknown brand
 
-Ribbon had no reputation to rely on. We needed users to trust us with their business formation despite having never heard of us. Every design decision aimed to build credibility: clear value communication, transparent process explanation, and a visual language that felt professional without being corporate.
+Ribbon had no reputation to rely on, so we had to earn trust fast: upfront state-fee breakdowns, plain explanations of the phone handoff after checkout, and a clean visual system that didn't feel like a scam.
 
 One of the ways we did that was by making promotional videos, including this one featuring my dog/life companion Mochi.
 
@@ -132,13 +132,13 @@ I conducted follow-up calls with users who completed the flow. They confirmed th
 
 ### What we proved
 
-The experiment answered the core question: yes, people will form businesses through an unknown brand if the price is right. Demand exists at $0. The LegalZoom name isn't required.
+The experiment answered the core question: yes, people will form a business at $0 through an unknown brand, even without the LegalZoom name.
 
-This gave leadership concrete evidence to inform pricing strategy discussions for the core product. The question shifted from "could freemium work?" to "how do we build out the full model?"
+That proof gave executives hard data to bring freemium pricing to LegalZoom's core product. The question shifted from "could freemium work?" to "how do we build out the full model?"
 
 ### What I learned
 
-Sometimes the most valuable design decision is what you choose *not* to build. By scoping for learning rather than shipping, we got signal in weeks instead of months.
+Cutting the scope down to 10 questions and a real person on the phone was the whole unlock. We got an honest answer on demand in four weeks instead of spending two quarters building infrastructure we might never need.
 
 The project's success led to my promotion from Lead to Principal Designer.
 

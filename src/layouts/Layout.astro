@@ -10,7 +10,7 @@ import '../styles/main.css';
 const { title, currentNav, description, image, type = 'website', useSvgLogo = true, noindex = false, structuredData } = Astro.props as LayoutProps;
 
 // Default meta values
-const defaultDescription = "Josh Wright is a UX Designer, Product Strategist, and Educator working in Austin. View case studies showcasing thoughtful design, user research, and measurable outcomes.";
+const defaultDescription = "Josh Wright is a product designer, strategist, and builder in Austin. Case studies from Indeed, Rewind, AXS, LegalZoom, and Cerebral.";
 const defaultImage = "/images/banner-portraits.png";
 const siteUrl = "https://joshux.com";
 const currentUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -58,7 +58,7 @@ const fullImageUrl = image ? (image.startsWith('http') ? image : `${siteUrl}${im
 				"@context": "https://schema.org",
 				"@type": "Person",
 				"name": "Josh Wright",
-				"jobTitle": "UX Designer, Product Strategist, Educator",
+				"jobTitle": "Product Designer, Strategist, and Builder",
 				"description": defaultDescription,
 				"url": siteUrl,
 				"image": `${siteUrl}/images/banner-portraits.png`,
@@ -127,14 +127,14 @@ const fullImageUrl = image ? (image.startsWith('http') ? image : `${siteUrl}${im
 			<div class="inner">
 				<div class="site-footer-inside">
 					<p class="site-info">
-						&copy; {new Date().getFullYear()} Forthright, all rights reserved. Lovingly vibe-coded by hand.
+						&copy; {new Date().getFullYear()} Overscan Industries, all rights reserved. Lovingly vibe-coded by hand.
 					</p><!-- .site-info -->
 
 					<nav aria-label="Social media links">
 						<ul class="social-links">
 							<li>
 								<a
-									href="mailto:josh@joshux.com"
+									href="mailto:hello@joshux.com"
 									aria-label="Email Josh Wright"
 									><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a
 								>

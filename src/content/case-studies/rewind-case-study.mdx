@@ -1,17 +1,19 @@
 ---
-title: "Building an AI-powered thrifting tool, then pivoting it to what users actually wanted"
+title: "Building an AI thrifting app solo, then pivoting it to what collectors actually did"
+subtitle: "From holiday prototype to the App Store in ten weeks, with 13.5K tapes identified and a post-launch pivot into collection management."
+seoDescription: "How I designed, built, and launched Rewind solo in ten weeks, identified 13.5K VHS tapes in three weeks, and pivoted from thrifting to library management."
 client: "Rewind"
 thumbnail: "/images/block-rewind.png"
 banner: "/images/case-studies/banner-rewind.png"
 tags: ["0 → 1 Product Strategy"]
 featured: true
-highlight: "Building an AI-powered thrifting tool, then pivoting it to what users actually wanted"
+highlight: "Building an AI thrifting app solo, then pivoting it to what collectors actually did"
 logo: "/images/logo-rewind.svg"
-goal: "Help physical media collectors make informed decisions with AI-powered taste intelligence"
+goal: "Let VHS collectors snap a stack of tapes and immediately see what they own and what fits their taste"
 responsibilities: "Product strategy, UX design, Full-stack engineering, Data infrastructure, Community launch"
 duration: "10 weeks (concept to App Store)"
 extraImage: "/images/screenshot-rewind.png"
-extraImageAlt: "Rewind app screens"
+extraImageAlt: "Rewind iOS screens showing tape-stack scanning, collection grid, and custom reviewer recommendations"
 extraImageWidth: "100%"
 accentColor: "#00E5CC"
 showHeroWash: false
@@ -28,7 +30,7 @@ I collect VHS tapes. Standing in front of 200 random tapes at a flea market, try
 
 So I built Rewind. You photograph a stack and the app tells you what fits your taste, flags what you already own, and surfaces stuff you'd normally walk right past. I designed it as a thrifting tool. Users turned it into a collection platform, scanning hundreds of tapes at home and asking for features I hadn't considered. So I pivoted.
 
-Built solo in ten weeks, monetized two weeks after launch.
+I designed, coded, and shipped it solo in ten weeks, then launched paid subscriptions two weeks later.
 
 <EnhancedOutcomeGrid
   outcomes={[
@@ -65,11 +67,15 @@ Built solo in ten weeks, monetized two weeks after launch.
 
 The idea hit over the holidays. I was home in the Midwest visiting a friend who collects VHS tapes. I was looking over his eclectic shelves and a lightbulb came on: what if I documented his collection, fed it into an LLM to generate a taste profile, and used that to identify tapes I might not be familiar with when I'm out thrifting?
 
-I tried a quick and dirty version, feeding the taste profile I'd generated into ChatGPT as a seed and then sending it pictures of tape stacks at flea markets. It kind of worked, but it was pretty rough. After a few exchanges it would start re-recommending tapes I'd already scanned or hallucinating titles that didn't exist. I'd have to start over in a new chat, burning tokens like crazy. Chat turned out to be the wrong format for this. I realized that for accuracy, an LLM needed to be fed the profile fresh every time, and that it was overkill to use a frontier model just for image recognition. I needed to decouple these things. I needed an app.
+I tried a quick and dirty version, feeding the taste profile I'd generated into ChatGPT as a seed and then sending it pictures of tape stacks at flea markets. It kind of worked, but it was pretty rough. After a few exchanges it would start re-recommending tapes I'd already scanned or hallucinating titles that didn't exist. I'd have to start over in a new chat, burning tokens like crazy.
+
+Chat turned out to be the wrong format for this. I realized that for accuracy, an LLM needed to be fed the profile fresh every time, and that it was overkill to use a frontier model just for image recognition. I needed to decouple these things. I needed an app.
 
 ### Weekend prototype
 
-I put together a prototype over a weekend, building it out with Claude Code in Swift. I fed in collection data from a spreadsheet so I could determine if I owned a tape or not. I used a cheaper model for rough OCR, and I used a more capable model to evaluate each recognized tape against the stored taste profile. I built out a basic pipeline on Cloudflare. And.. it worked! The improvement in accuracy was staggering. But it was very slow and very expensive. Regardless, it was enough to start testing with real users.
+I put together a prototype over a weekend, building it out with Claude Code in Swift. I fed in collection data from a spreadsheet so I could determine if I owned a tape or not. I used a cheaper model for rough OCR, and I used a more capable model to evaluate each recognized tape against the stored taste profile. I built out a basic pipeline on Cloudflare.
+
+And... it worked! The improvement in accuracy was staggering. But it was very slow and very expensive. Regardless, it was enough to start testing with real users.
 
 <ResponsiveImage
   src="/images/case-studies/rewind-prototype.png"
@@ -101,7 +107,7 @@ The technical bet was simple. AI was already good at OCR. If I paired that with 
   alt="Three app screens showing the scan flow: analyzing a photo of VHS tapes, results sorted into Yes, Maybe, and No categories, and a tape detail page for Hologram Man with reviewer verdicts"
 />
 
-After launch, the data backed this up. Out of nearly 800 scans, exactly one was a manual text entry. Everyone else used the camera.
+After launch, the data backed this up. In an early sample of nearly 800 scans, exactly one was a manual text entry. Everyone else used the camera.
 
 ### An opportunity
 
@@ -115,9 +121,7 @@ Pricing benchmarks from wine scanning, film logging, and trading card apps showe
 
 The prototype started with rubrics modeled on friends' tastes. I have a buddy who only cares about horror distribution labels. Another who collects anything cyberpunk. A third who wants every tape that was banned, censored, or pulled from shelves. Each of them would look at the same bin of tapes and reach for completely different ones.
 
-So instead of one AI giving you an overall score, five reviewers evaluate every tape: Bruiser, Sicko, Chrome, Zealot, and Weirdo. Each has a completely different take on what makes a tape worth having. They disagree constantly, and that's the point. You're not checking a number. You're reading five short takes from reviewers who care about different things.
-
-It turns a utility into something more interesting.
+So instead of one AI giving you an overall score, five reviewers evaluate every tape: Bruiser, Sicko, Chrome, Zealot, and Weirdo. Each has a completely different take on what makes a tape worth having. They disagree constantly, and that's the point: instead of a generic rating, you get five short takes from reviewers with very different tastes.
 
 <ResponsiveImage
   src="/images/case-studies/rewind-reviewer-details.png"
@@ -126,7 +130,7 @@ It turns a utility into something more interesting.
 
 ### Custom profiles
 
-The logical extension of the built-in reviewers is personalization, so I created a builder that allows you to create your own custom reviewer. It captures what you collect, what you avoid, and how you think about taste. It generates a custom reviewer that's tuned to you specifically.
+Once the five built-in reviewers clicked, I built a custom reviewer flow so collectors could define what they chase, what they skip, and how picky they want recommendations to be.
 
 The builder only requires five tapes to move forward, but most users selected dozens. A few picked over a hundred. 67% of users who started the flow finished it. 
 
@@ -150,26 +154,24 @@ The visual direction came from the tapes themselves. Blank VHS packaging from th
 
 ## Data foundation
 
-Mainstream databases cover the big releases fine. But VHS is its own world. Distributor exclusives, regional variants, dollar-bin anime, titles that never made it to any other format. If my database doesn't have a tape, the app can't properly identify it.
+Mainstream databases cover the big releases fine, but VHS is its own world: distributor exclusives, regional variants, dollar-bin anime, and titles that never made it to another format. If a tape isn't in my database, the app can't identify it.
 
-AI-assisted data pipelines allowed me to build out a proprietary catalog covering VHS-specific titles most mainstream databases miss.
-
-Some of the source material is from public databases. Some is from physical materials and offline sources that can't be scraped from the web. Some of it was contributed by kind members of the VHS community. The pipeline handles all of it through OCR and AI-structured parsing. 
-
-
+I built an AI-assisted pipeline using OCR and structured parsing to assemble a VHS-specific catalog. Source material comes from public databases, offline physical sources that can't be scraped, and contributions from kind members of the VHS community.
 
 ### Dashboards
 
-I needed good data to make good product decisions. So I built two dashboards.
+I needed good data to make good product decisions, so I built two dashboards.
 
-The admin dashboard is where I manage the catalog. Every title is browsable, filterable, and editable inline. Quality monitoring flags coverage gaps and data problems across the full database. There's a review queue for ambiguous matches, because VHS data is messy and sometimes the pipeline needs a human call. When the catalog is ready, a publish step shows me exactly what changed before I push it out to users.
+The admin dashboard is where I manage the catalog. Titles are searchable and editable inline, quality checks flag coverage gaps, and a review queue catches ambiguous matches when messy VHS data needs a human call. A publish step shows me exactly what changed before I push updates out.
 
 <ResponsiveImage
   src="/images/case-studies/rewind-admin-dashboard.png"
   alt="Admin catalog dashboard showing 47,693 total titles with data quality stats, search filtered by alien, and a browsable table of titles with year, genre, type, and rarity columns"
 />
 
-I needed to see what people actually did in the app from the moment it went live. So the analytics dashboard goes a lot deeper. I can see how people move through a scan, from taking the photo to adding something to their collection, and where they drop off. I can see who comes back the next day and who doesn't. There's a whole layer for the reviewers. Which personality is the pickiest, how often they agree with each other, and when users disagree with a verdict so I know what to adjust. On the ops side I'm tracking AI costs and pipeline speed so nothing surprises me. And instead of building a new view every time I have a question, I wired up Gemini to let me query the full database in plain English.
+The analytics dashboard shows what people actually do from day one. I can trace a scan from photo to collection add, spot where users drop off, and see who comes back the next day.
+
+It also tracks the reviewers: which personality is pickiest, how often they agree, and when users disagree with a verdict so I know what to adjust. On the ops side, I monitor AI spend and pipeline speed, with Gemini wired in to query the full database in plain English instead of building new views.
 
 <ResponsiveImage
   src="/images/case-studies/rewind-analytics-dashboard.png"
@@ -182,7 +184,7 @@ I built both dashboards before launch. The pivot proved that was the right call.
 
 ### Beta launch
 
-I launched the app on TestFlight and posted the beta on r/VHS. The post got 15k views and 63 people signed up to test it. *"Never downloaded an app so fast,"* one commenter wrote. Another: *"This is super cool! As someone just starting my collection, this is exactly what I've been looking for. Libib and CLZ were just too clunky."*
+I launched the app on TestFlight and posted the beta on r/VHS. The post got 15K views and 63 people signed up to test it. *"Never downloaded an app so fast,"* one commenter wrote. Another: *"This is super cool! As someone just starting my collection, this is exactly what I've been looking for. Libib and CLZ were just too clunky."*
 
 I also approached members of the Austin VHS scene while field testing the app to see if they would be interested in joining the beta. Several were incredibly enthusiastic, and I was able to do guerrilla testing on features I was prototyping with my actual target users.
 
@@ -198,7 +200,7 @@ After launching to the App Store and announcing it in various channels, my post-
   outcomes={[
     {
       stat: "57%",
-      description: "percentage of users that scanned",
+      description: "of users ran a camera scan",
       colorClass: "primary",
       shimmer: true
     },
@@ -212,7 +214,7 @@ After launching to the App Store and announcing it in various channels, my post-
   columns={2}
 />
 
-People were using the feature. But they were primarily using the app in a way I hadn't anticipated. The power users weren't at Goodwill deciding whether to grab something. They were sitting at home, scanning their collections.
+Collectors loved scanning, just not where I expected. Power users were sitting at home cataloging entire shelves instead of deciding what to grab at Goodwill.
 
 
 <FeaturedQuote
@@ -222,9 +224,7 @@ People were using the feature. But they were primarily using the app in a way I 
   authorImage="/images/avatar-reddit.png"
 />
 
-The scanning feature — especially the *collection* scanning feature — was a big hit. But where I'd built a thrifting tool, my target users had found a collection management platform.
-
-The extraction data backed that up. Users removed 40% of recognized tapes during review, and only 3% ever hit "accept all." They were carefully curating their libraries, not just dumping everything in.
+The extraction data showed how seriously they took it. Users removed 40% of recognized tapes during review, and only 3% ever hit "accept all." They were carefully curating their libraries, not just dumping everything in.
 
 30% came back on day two with zero re-engagement features. No push notifications, no email, nothing pulling them back. They returned because they had more tapes to add.
 
@@ -235,22 +235,22 @@ The extraction data backed that up. Users removed 40% of recognized tapes during
 
 ### New direction
 
-The product I'd built for thrifting was being used for collecting. I leaned into that, building several quality of life collection management features and sending an update to the beta testers. I could see users using the features immediately in the analytics dashboard I'd built, even without any sort of callout.
+I shifted priorities and rolled out batch actions, sorting, and filtering, starting with the beta group. Analytics showed collectors using those library tools immediately, even with no announcement or onboarding callout.
 
 <ResponsiveImage
   src="/images/case-studies/rewind-collection-management.png"
   alt="Three app screens showing collection management features: a poster grid of owned tapes, multi-select mode for batch actions, and a sort and filter menu with options for view type, watch status, and genre"
 />
 
-In addition to the collection-centric data, I also got a signal via user feedback and community comments that users wanted to track and rate what they watched, not just catalog it. The existing collecting apps didn't do that, and people were adding their VHS collections to Letterboxd lists as a workaround. That's the gap, and that's where I decided to go. Letterboxd for physical media, with AI taste intelligence built in.
+In addition to the collection-centric data, user feedback and community comments showed that people wanted to track and rate what they watched, not just catalog it. Existing collecting apps didn't do that, so people were adding their VHS collections to Letterboxd lists as a workaround. That's the gap I decided to fill: Letterboxd for physical media, with personalized AI recommendations built in.
 
-The post-launch data pointed in the same direction. Usage of "what should I watch tonight" features grew 50-65% week over week, without any nudging.
+The numbers pointed in the same direction. Usage of "what should I watch tonight" features grew 50-65% week over week, without any nudging.
 
-Survey data showed that 79% of users also collected DVD, Blu-ray, or LaserDisc. Clearly centering my app around VHS was leaving broad swaths of users on the table. So, I started building out multi-format capabilities.
+Survey data showed that 79% of users also collected DVD, Blu-ray, or LaserDisc. Sticking strictly to VHS was leaving most collectors out, so I started building multi-format support.
 
 ## Monetizing a price-sensitive community
 
-Scanning is how people find the app. The collection is why they stay. For a price sensitive community, you can't realistically charge for either.
+Scanning is how people find the app. The collection is why they stay. For a price-sensitive community, you can't realistically charge for either.
 
 It took three tries to land on what people would pay for. First I tried scan limits and collection caps, which is the angle my competition takes. Users who hit any limit just stopped using the app. Then I tried locking the custom reviewer behind a paywall. Closer, but in testing I realized the profile builder itself was the hook. Gating that took away something of real value.
 
@@ -266,13 +266,13 @@ The VHS collecting community has thrift-culture pricing expectations and deep ho
 />
 
 
-## What I Learned
+## What I learned
 
-**Build what users do, not what you designed for.** The scanning thesis was technically right. The AI pipeline worked, scans succeeded 99%+ of the time. But users had a different idea of what the product was for. Being wrong about that was the best thing that happened to it. It's also the fun part.
+**Follow what users actually do.** The AI pipeline worked and scans succeeded 99%+ of the time, yet collectors quickly pushed the app from thrifting into library management. Being wrong about the primary use case turned out to be the best thing that happened to the product.
 
-**Constraints are features.** No prices, no resale data, no flipper energy. I thought that would limit the app. It ended up defining it. Every app in this space built with flipping in mind gets attacked by the community. Every app that shows taste gets embraced.
+**Leaving prices out became the point.** Skipping resale values and price guides felt risky at first, but it gave Rewind a clear identity. Flipper-focused apps get roasted in VHS forums, while focusing on personal taste earned goodwill from day one.
 
-**AI tools change what one person can ship.** I built the catalog pipeline, the dashboards, the design system, and the iOS app in ten weeks because Claude Code did the heavy lifting on code. The judgment work, what to build, what to skip, what to throw away when the launch data came in, is still entirely human.
+**AI speeds up building, not product judgment.** Claude Code let me ship the catalog pipeline, two dashboards, the design system, and the iOS app solo in ten weeks. Deciding what to cut, when to pivot, and where to put the paywall still depended on watching real users.
 
 <EnhancedOutcomeGrid
   outcomes={[

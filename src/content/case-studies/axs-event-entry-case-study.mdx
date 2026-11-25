@@ -1,10 +1,10 @@
 ---
 title: "Improving event entry by 68% for 55 million fans"
 seoDescription: "UX case study on redesigning AXS event entry with research-led product strategy, increasing successful venue entry by 68% and reducing support calls by 42%."
-subtitle: "A research-led mobile UX redesign that improved venue entry for 55 million fans."
+subtitle: "How putting event context before the QR code lifted successful venue entry by 68% and cut support calls by 42%."
 client: "AXS"
 extraImage: "/images/screenshot-axs-light.png"
-extraImageAlt: "AXS app screens"
+extraImageAlt: "AXS iOS screens showing upcoming events, event details, and the Scan for Entry QR code"
 extraImageWidth: "100%"
 thumbnail: "/images/block-axs.png"
 banner: "/images/case-studies/banner-axs.png"
@@ -12,7 +12,7 @@ tags: ["Product Strategy"]
 featured: true
 highlight: "Improving event entry by 68% for 55 million fans internationally"
 logo: "/images/logo-axs.svg"
-goal: "Reduce event entry friction to boost clarity and confidence"
+goal: "Stop fans from getting stuck on an unexplained QR code at venue gates"
 responsibilities: "Product strategy, UX leadership and design, Customer research"
 duration: "3 months"
 accentColor: "#1A5FB4"
@@ -30,7 +30,7 @@ import ResponsiveImage from '../../components/ResponsiveImage.astro';
 
 The AXS mobile app powers event ticketing for over 55 million people annually across venues in the US, UK, and Europe, including **Coachella**, **LA Lakers** games, **Red Rocks Amphitheater**, and **Wembley Stadium**.
 
-I led a research-driven effort focused on solving a critical problem: the "AXS Mobile ID" (a QR code used for multiple purposes) was confusing fans and creating friction at event entry. Through extensive research and testing, I discovered that the solution required adding *intentional* friction. We needed to provide context before showing the code, which contradicted internal assumptions but ultimately led to a <strong>68% increase in fans getting into venues without issue and reduced support calls by 42%</strong>.
+I led the research and UX redesign to fix a costly breakdown: AXS's multi-purpose "Mobile ID" QR code was stalling fans at venue gates. Usability testing showed that adding one clear step of event context before showing the code outperformed shorter flows, driving a <strong>68% increase in fans getting into venues without issue and cutting support calls by 42%</strong>.
 
 <EnhancedOutcomeGrid 
   outcomes={[
@@ -67,28 +67,26 @@ The AXS Mobile ID is a QR code that serves multiple purposes:
 - Payment method at concessions
 - Account identification
 
-Conversations with customer care revealed that many users were confused by the Mobile ID. Leadership believed fans would intuitively understand these different uses. As a band-aid fix for confusion, they had implemented an aggressive solution: automatically displaying the Mobile ID every time the app opened, regardless of whether fans had tickets.
-
-This only deepened fan confusion and frustration.
+Conversations with customer care showed how many fans were confused by the Mobile ID. Leadership assumed fans would pick up those three uses on their own. When confusion persisted, the team tried automatically popping up the QR code every time the app opened, even when the fan had no tickets, which only made people more confused.
 
 ![The legacy AXS Mobile ID experience showing automatic display of QR code on app open](/images/case-studies/axs-oldapp-mobileid.gif)
 
 ### The high-stakes moment
 
-Our research revealed that most users download the app either the day before or at the event itself. This creates a high-stress touchpoint where confusion can ruin the experience. Fans just want to get in, and forcing them to learn new patterns in that moment creates unnecessary friction.
+Most fans download the AXS app the day before a show or while standing outside the venue. In line at the gate, nobody has patience to decode unfamiliar app jargon; they just want to get to their seats.
 
 ### The internal bias
 
-There was a strong organizational belief that:
+Internally, three beliefs drove the original design:
 - "Mobile ID" was self-explanatory
 - Fans would understand a single QR code could serve multiple purposes
-- Any additional steps would create unwanted friction
+- Any extra tap would hurt entry speed
 
-My research would prove all three assumptions wrong.
+Usability testing overturned all three.
 
 ### My role
 
-I owned UX design and product strategy for event entry, creating all wireframes, user flows, and other UX artifacts before partnering with two Visual Designers to bring the concepts to life. When we lost our PM early in the project, I stepped into a product leadership role while mentoring junior designers and collaborating with other UX team members who provided valuable support. With limited resources, I drove lean research to uncover insights that would challenge organizational assumptions and inform our design decisions.
+I owned the research, strategy, wireframes, and interaction flows, then partnered with two visual designers to finish the UI. When our PM left early on, I also picked up product prioritization and mentored junior designers while running lean usability tests to back up the redesign.
 
 
 ## Discovery 
@@ -113,13 +111,13 @@ I owned UX design and product strategy for event entry, creating all wireframes,
 
 ### Competitive analysis
 
-I analyzed 13 apps across events (Ticketmaster, Seatgeek), rewards (Starbucks, Chipotle), and payments (Venmo, PayPal) to understand QR code implementation patterns.
+I analyzed 13 apps across events (Ticketmaster, SeatGeek), rewards (Starbucks, Chipotle), and payments (Venmo, PayPal) to understand QR code implementation patterns.
 
-Successful apps always provide context *before* displaying QR codes, never assuming users understand their purpose. They also consistently use 2 taps to access tickets, providing event-specific context to avoid overwhelming stressed fans.
+Every strong app I looked at gave users context *before* showing a QR code. Ticketing apps also took two taps to reach a ticket, using that first screen to show which event you were opening instead of dropping stressed fans onto a bare code.
 
-### User testing round 1: Validating the problem
+### Validating the problem
 
-I ran 40 participants across 4 tests to validate the problem with statistical significance.
+Across four usability rounds with 40 participants total, I started by pinpointing where fans got stuck in the live app.
 
 <EnhancedOutcomeGrid 
   outcomes={[
@@ -138,11 +136,11 @@ I ran 40 participants across 4 tests to validate the problem with statistical si
   animateOnScroll={false}
 />
 
-Participants avoided the Mobile ID feature entirely, telling us *"Mobile ID means nothing to me"* and *"Why is this popping up? I don't have tickets."* The term had zero meaning, and showing the code without context created anxiety.
+Participants skipped the Mobile ID screen altogether, saying *"Mobile ID means nothing to me"* and *"Why is this popping up? I don't have tickets."* Without surrounding context, the QR code felt like an error or an ad rather than a ticket.
 
-### User testing round 2: Testing solutions
+### Testing solutions
 
-I hypothesized that adding context before showing the code would improve understanding, even if it adds a tap.
+In the follow-up rounds, I tested whether placing clear event context ahead of the QR code improved comprehension, even though it added a tap.
 
 ![Three app mockup screens used in testing: home screen with event search, event detail for Empress Of at Moody Center, and Scan for Entry QR code](/images/case-studies/axs-usertesting.png)
 
@@ -171,11 +169,11 @@ I hypothesized that adding context before showing the code would improve underst
   animateOnScroll={false}
 />
 
-Functional names worked. Context reduced anxiety. Specificity built confidence.
+Plain functional labels and showing the event name first pushed task success from 12% to 89%.
 
 <ConversationExchange
   title="Making the case to leadership"
-  intro="The research clearly showed we needed to add steps (intentional friction) which went against everything stakeholders believed. I faced significant resistance:"
+  intro="Adding a step went against leadership's push for fewer taps. Every discipline raised real concerns:"
   exchanges={[
     {
       speaker: 'stakeholder',
@@ -187,7 +185,7 @@ Functional names worked. Context reduced anxiety. Specificity built confidence.
       speaker: 'me',
       avatar: 'JW',
       label: 'My Response',
-      message: 'Fans are already failing. We\'re adding clarity, not friction.'
+      message: 'Fans are already failing at the gate. An extra tap that works beats a dead-end QR screen.'
     },
     {
       speaker: 'stakeholder',
@@ -211,40 +209,38 @@ Functional names worked. Context reduced anxiety. Specificity built confidence.
       speaker: 'me',
       avatar: 'JW',
       label: 'My Response',
-      message: 'That\'s our problem, not our fans\' problem.'
+      message: 'We can keep the same QR code under the hood and change how fans get to it.'
     }
   ]}
-  outcome="Through persistent advocacy backed by research data, the team aligned on implementing contextual experiences."
+  outcome="Watching usability clips of fans stalling on the raw QR code settled the debate, and leadership greenlit the context-first flow."
 />
 
 ## The solution
 
 ### Design principle: Context before code
 
-Instead of fighting user mental models, we'd work with them. Every QR code appearance would be preceded by clear context about its purpose.
+Instead of rebuilding the QR system, we changed every path leading into it so fans always knew why a code was on their screen.
 
-**The framework:**
-1. User initiates an action (view tickets, pay, etc.)
-2. We explain what they'll see and why
-3. QR code appears with reinforcing context
-
-This approach scales for any future use while reducing cognitive load in the moment.
+**The pattern:**
+1. The fan picks a task (open an event, verify their account, or pay)
+2. The screen names the specific event or account action
+3. The QR code appears with a matching label like "Scan for Entry"
 
 ## Implementation
 
-### Redesigning the navigation to be context-first
-The Mobile ID was accessible from the home screen via an icon with the fan's initials. This would display the Mobile ID even if no events were coming up. In addition, there was a ticket icon that would show fans their upcoming events. These events would *also* display the Mobile ID, causing even further confusion.
+### Fixing the navigation
+Before the redesign, tapping the fan's initials on the home screen opened the Mobile ID even when they had no upcoming events. Tapping the ticket icon opened their events, which led right back to the same Mobile ID. Two different entry points, one unexplained QR code.
 
-With the proposed context-first design approach, fans are required to enter a screen such as Account or Events before they're able to access a Mobile ID code, providing them with a concrete point of reference.
+I pulled the raw shortcut off the home screen so fans always enter through a clear destination, either Events or Account, before seeing a code.
 
 ![Side-by-side comparison of old and new navigation: the old design gave direct QR code access from the home screen, while the new design routes through event or account context first](/images/case-studies/axs-navigation-diagram.png)
 
-### Redesigning with context: Event entry
-For event entry, fans are now required to access the Mobile ID through the context of an upcoming event. Additionally, I added the text "Scan for entry" to the screen to underscore the functionality. These changes were universally understood by test participants to indicate that the Mobile ID would be used for entry to that event.
+### Event entry
+To get into a show, fans now start from their upcoming event instead of a standalone QR button. I also added a clear "Scan for Entry" label above the code. Every participant in testing immediately recognized it as their ticket for that event.
 
-- User taps on the ticket icon to view their upcoming events
-- User taps on an event
-- The Mobile ID displays "Scan for Entry" with the specific event name and location
+- Tap the ticket icon to open upcoming events
+- Pick an event
+- Show the Mobile ID labeled "Scan for Entry" with the event name and location
 
 #### Wireframes (part of functional prototype)
 ![Three wireframe screens showing the event entry flow: events list with upcoming concerts, event detail with countdown timer, and Scan for Entry QR code](/images/case-studies/axs-mobileidentry-wires.png)
@@ -252,13 +248,13 @@ For event entry, fans are now required to access the Mobile ID through the conte
 #### High fidelity (created by Visual Design partners)
 ![Three high-fidelity screens showing the event entry flow: home screen with upcoming events, events list with artist photos, and Scan for Entry QR code with Apple Wallet option](/images/case-studies/axs-mobileidentry.png)
 
-### Redesigning with context: Account access
-Moving Mobile ID access from the home screen to the account screen provided additional context for the fan to understand that the QR code is tied to their account and is their personal ID in the AXS ecosystem.
+### Account access
+Moving the standalone Mobile ID out of the home screen and into Account settings made its other job obvious: it's your personal AXS ID, tied directly to your profile.
 
-- User goes to account settings
-- Their name appears prominently next to the AXS Mobile ID button
-- Clear explanation: "Verify your identity at events"
-- No unnecessary information on the Mobile ID screen
+- Open Account settings
+- See your name right next to the AXS Mobile ID button
+- Read a plain label: "Verify your identity at events"
+- Open a stripped-down QR screen with no extra clutter
 
 <ResponsiveImage 
   src="/images/case-studies/axs-account-mobileid.png"
@@ -268,18 +264,18 @@ Moving Mobile ID access from the home screen to the account screen provided addi
 
 ### New feature idea: "Day of" event entry
 
-The contextual approach enabled us to create a new streamlined entry experience that fans easily understood and Box Office staff could use to help fans find their tickets.
+Putting events first also unlocked a faster day-of flow that fans got right away and Box Office staff could use when helping people at the gate.
 
-- Events happening today appear prominently on the home screen
-- Tapping the event shows details before presenting ticket options
-- The Mobile ID displays "Scan for Entry" with the specific event name and location
+- Today's events sit front and center on the home screen
+- Tapping an event opens its details before showing ticket options
+- The QR screen opens with "Scan for Entry" alongside the event name and location
 
-As a bonus, the new "Day of" experience created a new opportunity for contextual advertising around events. The Marketing team was very pleased.
+As a bonus, the "Day of" view opened a new spot for event-specific advertising. The Marketing team was very pleased.
 
 ![Three screens showing the day-of entry flow: home screen highlighting today's Empress Of event, event detail with View 4 Tickets button, and Scan for Entry QR code with section, row, and seat details](/images/case-studies/axs-mobileiddayof.png)
 
 ### How Mobile ID fits into the larger app experience
-While this case study focused on optimizing event entry, the solution needed to work seamlessly within the context of the redesigned app. This AXS promotional video shows the complete app experience with the Mobile ID in context:
+This AXS promo video shows how the updated Mobile ID fits into the broader redesigned app:
 
 <Video 
   playbackId="kUshZ00b9AASVFharONWlqjRCMM9hiumclQ02a01BJXAqc" 
@@ -289,22 +285,18 @@ While this case study focused on optimizing event entry, the solution needed to 
 
 ## Results and reflection
 
-### The power of good friction
+### Adding the right step
 
-This project proved that not all friction is bad. By adding one thoughtful step (context before code) we:
-- Increased successful event entry by 68%
-- Reduced support calls by 42%
-- Created reusable context-first design pattern adopted by partner teams
+That extra step paid off right away:
+- Successful event entry rose 68%
+- App support calls dropped 42%
+- Partner venue teams adopted the same event-first entry flow after reviewing our usability clips
 
-The impact reached beyond AXS itself. After reviewing our research, several partner teams implemented similar changes at their venues, extending the benefits to additional fans.
+### Changing how the team thought about tap count
 
-### Challenging assumptions
+Getting buy-in on an extra tap took more work than designing the screens. Leadership had assumed fewer taps always meant faster entry, until usability clips showed fans stalling on a QR screen they didn't recognize.
 
-The biggest challenge wasn't the design, it was aligning around a new way of thinking. The team had long believed that fans would intuitively understand the "Mobile ID," but our research revealed a different story: fans needed more context, not fewer steps.
-
-By grounding every decision in user research and being persistent with data, we transformed a confusing experience into one that actually works for the millions of fans who use it.
-
-The lesson? Sometimes the best UX decision is to slow users down just enough to help them succeed.
+Keeping the existing QR infrastructure untouched won engineering over, and fans finally reached the turnstile knowing what their screen was for.
 
 
 ### Outcomes 

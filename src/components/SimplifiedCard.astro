@@ -5,7 +5,7 @@ interface SimplifiedCardProps extends CardProps {
   highlight?: string;
 }
 
-const { href, title, img } = Astro.props as SimplifiedCardProps;
+const { href, title, img, client } = Astro.props as SimplifiedCardProps;
 const displayTitle = title;
 ---
 
@@ -18,7 +18,7 @@ const displayTitle = title;
             <div class="case-card__content">
                 <h3 class="case-card__title">{displayTitle}</h3>
                 <span class="case-card__cta">
-                    View case study <span aria-hidden="true">→</span>
+                    Read the {client ? `${client} ` : ""}case study <span aria-hidden="true">→</span>
                 </span>
             </div>
         </a>

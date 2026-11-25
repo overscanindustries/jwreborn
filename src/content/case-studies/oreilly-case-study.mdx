@@ -1,14 +1,14 @@
 ---
 title: "Reducing support calls by 95% through a rapid redesign"
 seoDescription: "Enterprise UX case study on reducing O’Reilly Auto Parts benefits enrollment support calls by 95% through rapid redesign and usability testing."
-subtitle: "An enterprise UX case study showing how a rapid redesign reduced support calls by 95%."
+subtitle: "How renaming one page and reorganizing enrollment steps cut HR support calls by 95% and launched O'Reilly's UX practice."
 client: "O'Reilly Auto Parts"
 thumbnail: "/images/block-orly.png"
 banner: "/images/case-studies/banner-orly.png"
 tags: ["Enterprise UX"]
 featured: false
 highlight: "95% reduction in support calls, eliminating need for temporary staff"
-goal: "Reduce friction in benefits enrollment process"
+goal: "Stop employees from getting lost during annual benefits enrollment and crashing HR's phone lines"
 responsibilities: "UX design, Customer research, Usability testing"
 duration: "2 months"
 accentColor: "#2EC7A2"
@@ -21,9 +21,9 @@ import FeaturedQuote from "../../components/FeaturedQuote.astro";
 
 ## Summary
 
-O'Reilly Auto Parts, a Fortune 500 company valued at over $10B, employs over 90,000 people across 6,000+ stores. Every year during benefits enrollment, their corporate phone system would crash from the surge in support calls, requiring expensive temporary staff to manage the crisis.
+O'Reilly Auto Parts, a Fortune 500 company valued at over $10B, employs over 90,000 people across 6,000+ stores. Two months before annual benefits enrollment, I led a rapid redesign of an internal portal that overwhelmed HR every fall.
 
-I led a rapid redesign of the benefits enrollment application two months before launch. Through guerrilla usability testing and iterative design, I identified that the confusing landing page was the primary pain point. The redesigned experience **reduced support calls by 95%** and eliminated the need for temporary staff, saving tens of thousands in overhead costs.
+Hallway tests with employees showed the breakdown started on screen one. The redesigned experience **reduced support calls by 95%** and eliminated the need for temporary support staff, saving tens of thousands in overhead costs.
 
 <EnhancedOutcomeGrid 
   outcomes={[
@@ -47,67 +47,65 @@ I led a rapid redesign of the benefits enrollment application two months before 
 
 ### The challenge
 
-Every October, O'Reilly's benefits enrollment period created a predictable crisis. Employees couldn't navigate the enrollment system, leading to a surge in support calls that would literally crash the corporate phone system. HR had to hire temporary staff just to handle the chaos.
+Every October, benefits enrollment turned into a predictable crisis. Employees got lost inside the portal, triggering a surge of support calls that would literally crash the corporate phone system. HR had to hire temporary staff each fall just to handle the volume.
 
-This expensive pattern repeated year after year, frustrating employees trying to make important healthcare decisions.
+That pattern repeated year after year, frustrating employees who were just trying to make important healthcare decisions.
 
 ### The opportunity
 
-Two months before the next enrollment period, a colleague and I saw an opportunity to break this cycle. We secured stakeholder buy-in for a rapid redesign, arguing that even modest usability improvements could dramatically reduce support needs.
+Two months before the next enrollment period, a colleague and I saw a chance to break the cycle. We got stakeholder buy-in for a rapid redesign, arguing that even modest usability fixes could cut support volume sharply.
 
 ### My role
 
-As a UX team of one, I handled all aspects of the redesign. I conducted usability audits and guerrilla testing to understand the problems, designed new information architecture and UI to solve them, and collaborated closely with engineers to ensure everything could be built within our tight timeline.
+Still officially a software engineer at the time, I handled all the UX work solo: auditing the portal, running hallway tests with employees, reworking the information architecture and UI, and pairing directly with engineers to ship before open enrollment.
 
 ## Discovery
 
 ### Auditing the existing experience
 
-I began with a comprehensive audit of the application, conducting quick guerrilla usability studies to observe how typical employees interacted with the platform.
+I started with an audit of the existing screens, then sat next to employees as they walked through enrollment on their own.
 
 ![Two annotated screenshots of the original benefits enrollment page with red markup highlighting confusing navigation, unclear form labels, and buried calls to action in the Required and Optional Forms sections](/images/case-studies/orly-original.png)
 
 ### Key findings
 
-The usability studies revealed that the landing page was creating immediate confusion about where to start. Navigation labels didn't match how employees thought about their benefits, and the visual hierarchy failed to guide users to required actions. The flow between steps felt disjointed and unclear.
+Watching employees navigate the portal made the root problem clear right away. Menu labels didn't match how people talked about their benefits, and required tasks looked identical to optional forms.
 
-**Critical insight:** The landing page was the biggest barrier. If employees couldn't figure out where to begin, they immediately called for help.
+**Critical insight:** The landing page itself was the bottleneck. If employees couldn't tell where to start on screen one, they stopped clicking and picked up the phone.
 
 ## Design process
 
 ### Mapping the ideal flow
 
-My research highlighted two core problems: the application's flow confused users, and the design lacked visual cues for next steps. I mapped out the task flow using post-it notes to explore streamlining options.
+My research highlighted two core problems: the application's flow confused users, and the layout gave no visual cues for what to do next. I mapped out the task flow with post-it notes to see which redundant screens we could cut.
 
 ![Whiteboard with post-it notes comparing old and new enrollment flows: the old process with seven steps including a confusing overview page, and the streamlined new process that consolidates steps, with pink annotations questioning which screens are needed](/images/case-studies/orly-taskflow.png)
 
 ### Key design decisions
 
-Through sketches and low-fidelity prototypes, I explored ways to simplify the experience. The solution consolidated multiple tasks into single steps and created a visual hierarchy that naturally guided users through the flow.
+In sketches and wireframes, I collapsed redundant forms into fewer steps and made required tasks impossible to miss.
 
-But the biggest win was the simplest change: I renamed "Overview" to "Action Required."
-
-"Overview" was passive. It told users what existed, not what to do. Employees would land on the page, see a bunch of options, and immediately call support asking where to start. "Action Required" answered that question before they could ask it. Start here. Do this.
+The biggest win came from one tiny change: renaming "Overview" to "Action Required." "Overview" described what sat on the page instead of telling employees what to do, so people landed on a wall of links and immediately dialed HR. "Action Required" made the first step obvious as soon as they logged in.
 
 ![Design evolution in three stages: a hand-drawn sketch of the to-do list concept with Action Required, Optional, and Complete sections, a wireframe refining the categorized benefits layout, and the final implemented interface](/images/case-studies/orly-evolution.png)
 
 ### Testing and iteration
 
-I conducted another round of guerrilla usability tests to validate the design concepts. Based on user feedback, I made rapid iterations while collaborating closely with engineers to ensure feasibility.
+I ran a second round of hallway tests on the wireframes, tweaking labels and grouping alongside engineers so everything fit the existing stack.
 
 ## Implementation
 
 ### The redesigned experience
 
-The final design transformed the confusing landing page into a clear, action-oriented interface:
+The redesigned landing page put required actions front and center:
 
 ![The redesigned benefits enrollment interface with a left sidebar organizing forms into color-coded Action Required, Optional, and Completed sections, and a Beneficiaries form with primary and contingent beneficiary tables](/images/case-studies/orly-final.png)
 
-The new design featured a prominent "Action Required" section that showed employees exactly what they needed to do. Simplified navigation reduced cognitive load, while the visual design guided users naturally through the enrollment process. By consolidating steps, we minimized the number of screens employees had to navigate.
+Grouping forms into "Action Required," "Optional," and "Completed" kept employees' status visible while they filled out forms, and consolidating steps cut the number of screens they had to click through.
 
 ### Launch preparation
 
-Within one month of finalizing the design, the redesigned application was successfully launched. We met our deadline with days to spare, allowing time for final testing and refinements.
+Engineering shipped the redesign a month after handoff, finishing days ahead of open enrollment for final QA.
 
 ## Results and reflection
 
@@ -115,11 +113,9 @@ Within one month of finalizing the design, the redesigned application was succes
 
 The week of launch, I stopped by the Benefits department to check on the rollout. It was usually their most chaotic week of the year. Instead, the phones were quiet. 
 
-Support calls dropped by 95%. The phone system didn't crash. No temporary staff were needed. The company saved tens of thousands in operational costs from one project.
+Support calls dropped 95%, the phone system stayed up, and HR skipped hiring temporary staff for the first time in years, saving tens of thousands of dollars without rewriting the backend.
 
-We didn't rebuild the entire system. We fixed the front door.
-
-The project became an internal case study for UX ROI, which led to increased investment in design. A few months later, my title was changed from Software Engineer to UX Designer -- the first at the company. I went on to be a UX team of one for around 100 internal web apps.
+The project became an internal case study for UX ROI, which led to increased investment in design. A few months later, my title was changed from Software Engineer to UX Designer (the first at the company). I went on to be a UX team of one for around 100 internal web apps.
 
 
 ### Outcomes

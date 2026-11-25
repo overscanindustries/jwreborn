@@ -7,7 +7,7 @@ tags: ["0 -> 1 Product Strategy"]
 featured: false
 hidden: true
 highlight: "Launched social platform for Maker movement featured in TechCrunch, Engadget, and Fast Company"
-goal: "Build a social platform that brings the collaborative spirit of Maker Faire online"
+goal: "Give Maker Faire attendees a year-round online home to document builds and connect between events"
 responsibilities: "UX & visual design, art direction, cross-functional collaboration"
 duration: "6 weeks"
 ---
@@ -19,15 +19,15 @@ import FeaturedQuote from "../../components/FeaturedQuote.astro";
 
 ## Summary
 
-MakerSpace was a social network created by Maker Media, the company behind *Make: Magazine* and **Maker Faire**, events that attracted over 1.5 million attendees annually across the globe. The platform aimed to connect makers worldwide and foster the same creativity and collaboration found at physical Maker Faire events.
+MakerSpace was a social network created by Maker Media, the publisher behind *Make: Magazine* and **Maker Faire**, events that drew over 1.5 million attendees annually. Maker Media wanted a year-round home where attendees could document builds, share parts lists, and stay connected between annual events.
 
-I led UX design for a remote, cross-functional team with startup-like autonomy. We launched at World Maker Faire New York, where we conducted on-site user interviews and onboarded our first 700 users. The launch garnered press coverage from TechCrunch, Engadget, and Fast Company.
+As lead UX designer on a small remote team, I designed the beta in six weeks. We launched live from a booth at World Maker Faire New York, onboarding our first 700 makers in person and earning coverage in TechCrunch, Engadget, and Fast Company.
 
 <EnhancedOutcomeGrid 
   outcomes={[
     {
-      description: "Launched the official social platform for the maker movement",
-      variant: "text-only",
+      stat: "700",
+      description: "makers onboarded in person at World Maker Faire New York",
       colorClass: "primary"
     },
     {
@@ -57,33 +57,33 @@ I led UX design for a remote, cross-functional team with startup-like autonomy. 
 
 ### The challenge
 
-Maker Media had built a global movement through physical events, but lacked a digital platform to connect makers between events. The maker community was fragmented across forums, social media, and local groups. Makers struggled to share projects, find collaborators, and maintain connections made at events.
+Maker Media had built a global audience through physical events, but had no digital platform to keep makers connected between Faires. Discussions were scattered across forums, social media, and local groups, making it hard to share builds or find collaborators.
 
-### The opportunity
+### The constraint
 
-With Maker Faire's massive reach, we had a unique opportunity to create the definitive online home for makers. Leadership wanted to launch at World Maker Faire New York, which created a brief timeline that kept us focused on what mattered most.
+Leadership set a hard six-week deadline: launch live at World Maker Faire New York. That date forced us to cut everything except project publishing, maker profiles, and discovery.
 
 ### My role
 
-As lead UX designer, I owned all design aspects from wireframes to final UI. I conducted pair design sessions with developers via video chat for real-time iteration and crafted the visual identity for promotional materials.
+I owned information architecture, wireframes, final UI, and launch booth graphics. Instead of writing static handoff specs, I paired live with front-end developers over video to iterate directly in code.
 
 ## Discovery & design process
 
 ### Understanding the maker community
 
-With limited time for formal research, I combined insights from Maker Media's community knowledge with direct outreach to makers for feature ideas. 
+With limited time for formal research, I paired Maker Media's editorial knowledge with direct outreach to makers for feature ideas. 
 
-**Key insight:** Makers valued sharing their process as much as their final projects. They wanted to inspire and teach others.
+**Key insight:** Makers cared as much about documenting their build steps as showing off finished photos, because step-by-step notes let other people remix and learn from their work.
 
-### Design principles
+### Product decisions that guided the UI
 
-- **Show the journey.** Makers learn from process, not just outcomes.
-- **Make collaboration visible.** Community thrives on helping each other.
-- **Welcome all skill levels.** Everyone starts somewhere.
+- **Structure builds step by step.** Project pages used ordered step blocks with tools and parts instead of static photo galleries.
+- **Pair projects with people.** Topic feeds highlighted active makers beside builds so beginners knew who to ask for help.
+- **Lower the publishing bar.** Lightweight step templates let first-time builders share works-in-progress without writing a full magazine article.
 
 ### Rapid iteration
 
-Working closely with developers, I moved quickly from concepts to implementation. The tight timeline meant every design decision needed to count.
+Working directly in the browser with front-end engineers kept us on track for the six-week Faire deadline.
 
 #### Initial wireframes and user flows
 ![Five mobile wireframes showing key screens: Dashboard with activity feed, Profile with maker stats, Search for Makers and Projects, and Explore with a masonry grid of project cards](/images/case-studies/makerspace-mobile.png)
@@ -98,17 +98,17 @@ Working closely with developers, I moved quickly from concepts to implementation
 
 ### Project sharing: The heart of the platform
 
-The most critical feature was how makers would share their projects. I explored two approaches: modular blocks for clear structure, versus a flowing Medium-style narrative.
+The core interaction was how makers documented a build. I explored two approaches: modular step blocks for clear structure, versus a flowing Medium-style narrative.
 
 ![Three wireframes showing the modular blocks approach to project sharing: creating a new project with step blocks, a completed How to Build a Giant Fire Robot project with six steps, and the step detail editor for Building the Legs](/images/case-studies/makerspace-project-a.png)
 
 ![Three wireframes showing the flowing narrative approach to project sharing: a new project editor with tools and supplies sidebar, a scrolling narrative for How to Build a Giant Fire Robot with embedded media, and a publish dialog with categories](/images/case-studies/makerspace-project-b.png)
 
-We chose the modular blocks approach. It aligned with how makers think about projects in discrete steps and made it easier to remix or reference specific parts of a build.
+We chose modular step blocks. That structure matched how makers break projects into discrete phases and made it easier to remix or reference specific steps of a build.
 
 ### Community feed design
 
-For the main feed, I tested a visual masonry layout against a Reddit-inspired topic-based approach. The masonry grid won for its visual impact and ability to surface diverse projects at a glance.
+For the main feed, I compared a visual masonry grid against a Reddit-inspired topic list. Because makers scan physical builds by photo first, the masonry grid made browsing electronics and hardware faster while keeping a sidebar of active builders in each topic.
 
 ![MakerSpace masonry grid feed for the Electronics topic showing project cards like Building the Giraffe and Raspberry Pi Atari, with a sidebar listing makers who love electronics](/images/case-studies/makerspace-masonry.png)
 
@@ -116,20 +116,19 @@ For the main feed, I tested a visual masonry layout against a Reddit-inspired to
 
 ## Launch
 
-While building, we interfaced with the community directly, shipping daily updates and gathering real-time feedback. The platform went live at World Maker Faire New York. We set up a booth with a DIY sign, onboarded our first 700 users in person, and conducted interviews to gather immediate feedback. Launching at the event let us see how makers actually used the platform in real time. 
+We pushed daily builds to early testers, then set up a DIY booth at World Maker Faire New York to onboard our first 700 users in person. Watching makers sign up and upload builds on the floor gave us immediate, unfiltered feedback that shaped our post-launch backlog.
+
 ## Results & reflection
 
-The launch generated significant press coverage in [Engadget](http://www.engadget.com/2015/05/12/make-makerspace-network/), [TechCrunch](http://techcrunch.com/2015/05/12/maker-faire-goes-online-with-a-new-social-network-for-makers-called-makerspace/), and [Fast Company](http://www.fastcompany.com/3045505/maker-faire-founder-dale-dougherty-on-the-past-present-and-online-future-of-the-maker-moveme). More importantly, we built a platform that makers actively shaped through their feedback.
-
-Launching at the event changed how I thought about user research. Instead of testing prototypes, we watched real makers use the real product and gathered feedback in person.
+The launch earned coverage in [Engadget](http://www.engadget.com/2015/05/12/make-makerspace-network/), [TechCrunch](http://techcrunch.com/2015/05/12/maker-faire-goes-online-with-a-new-social-network-for-makers-called-makerspace/), and [Fast Company](http://www.fastcompany.com/3045505/maker-faire-founder-dale-dougherty-on-the-past-present-and-online-future-of-the-maker-moveme). Launching face to face changed how I think about research: watching real users try the live product beats testing polished prototypes in a lab.
 
 
 ### Outcomes
 <EnhancedOutcomeGrid 
   outcomes={[
     {
-      description: "Launched the official social platform for the maker movement",
-      variant: "text-only",
+      stat: "700",
+      description: "makers onboarded in person at World Maker Faire New York",
       colorClass: "primary"
     },
     {

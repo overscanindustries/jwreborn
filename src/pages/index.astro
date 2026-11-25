@@ -45,7 +45,7 @@ const testimonials = [
   },
   {
     name: "Bill Franz",
-    title: "Associate UX Director at AXS",
+    title: "UX Design Director at AXS",
     portrait: "/images/portrait-bill.jpeg",
     quote:
       "Josh conducted research that surfaced critical insights, framing them to stakeholders and execs in a concise way that provided a clear path forward. I’d jump at the chance to collaborate with him again.",
@@ -71,8 +71,8 @@ const featuredCaseStudies = preferredOrder
 ---
 
 <Layout
-  title="Josh Wright - Austin UX Design Lead and Product Strategist"
-  description="Josh Wright is an Austin UX Design Lead and Product Strategist. View product design, UX research, and strategy case studies for Rewind, Indeed, AXS, LegalZoom, and more."
+  title="Josh Wright | Product Designer, Strategist & Builder in Austin"
+  description="Josh Wright is a product designer, strategist, and builder in Austin. Case studies from Indeed, Rewind, AXS, LegalZoom, Cerebral, and O'Reilly."
   image="/images/banner-portraits.png"
 >
   <section id="hero" class="block hero-block outer">
@@ -83,7 +83,7 @@ const featuredCaseStudies = preferredOrder
           set:html={homepageData.heroTitle
             .replace(/\.$/, '')
             .replace(
-              /\b(complex products simple|millions of people)\b/g,
+              /\b(complex products|AI products)\b/g,
               "<strong>$1</strong>",
             ) + '<span class="accent-period">.</span>'}
         />
@@ -151,7 +151,7 @@ const featuredCaseStudies = preferredOrder
           </div>
         </div>
         <div class="more-case-studies-wrapper">
-          <a href="/case-studies" class="button">View case studies</a>
+          <a href="/case-studies" class="button">View all 7 case studies</a>
         </div>
       </div>
     </div>

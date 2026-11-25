@@ -1,7 +1,7 @@
 ---
 title: "Increasing recruiter success by 29% across millions of searches"
 seoDescription: "Product design case study on redesigning Indeed recruiter search, combining user research and UX strategy to increase positive candidate responses by 29%."
-subtitle: "A product strategy and UX case study for recruiter search used across millions of searches."
+subtitle: "How I merged Indeed's ignored matching tab into keyword search, lifting jobs with positive candidate responses by 29%."
 client: "Indeed"
 extraImage: "/images/screenshot-indeed.png"
 extraImageAlt: "Indeed natural language search interface"
@@ -12,7 +12,7 @@ tags: ["Product Strategy"]
 featured: true
 highlight: "Increasing recruiter success by 29% across millions of searches"
 logo: "/images/logo-indeed.svg"
-goal: "Make recruiters trust automated recommendations by redesigning the search experience"
+goal: "Get recruiters using automated candidate matching without forcing them to abandon keyword search"
 responsibilities: "UX strategy, Product design, Customer research"
 duration: "6 months"
 accentColor: "#2164f3"
@@ -26,9 +26,9 @@ import ResponsiveImage from '../../components/ResponsiveImage.astro';
 
 ## Summary
 
-Indeed's recruiter search tool forced recruiters to choose between system-recommended candidates and keyword search. Recruiters overwhelmingly chose keywords, clicking past the recommendations tab on every visit. Despite being the default, it drove just 10% of resume views.
+Indeed's sourcing tool split candidate search into two tabs: automated matches and keyword search. Even though automated matches loaded by default, recruiters clicked straight past it to run their own searches, leaving the tab with just 10% of resume views.
 
-I led a redesign that unified both approaches into a single search experience. Instead of asking recruiters to trust an opaque matching system, I made it invisible. The result: a **29% increase in jobs receiving positive candidate responses**.
+I led a six-month redesign that collapsed both tabs into one search bar. Instead of asking recruiters to trust a separate recommendation tab, I tucked job matching right into the search they already used. Jobs receiving positive candidate responses jumped **29%**.
 
 <EnhancedOutcomeGrid
   outcomes={[
@@ -59,13 +59,13 @@ I led a redesign that unified both approaches into a single search experience. I
 
 ### The challenge
 
-The experience forced a confusing choice: two separate tabs, one for system-recommended candidates ("Matched Candidates") and one for keyword search.
+Recruiters landed on two tabs: one for system-recommended candidates ("Matched Candidates") and one for keyword search.
 
 ![The legacy Smart Sourcing interface with separate tabs for matched candidates and keyword search, showing a Registered Nurse query in Austin with candidate cards and sidebar filters](/images/case-studies/indeed-matchedcandidates.png)
 
-The matching algorithm wasn't bad. It was opaque. Recruiters couldn't see where candidates came from or why they were being shown. The system auto-selected a random job on load, so the recommendations often felt irrelevant. Meanwhile, recruiters had spent years honing their own Boolean search strategies. They trusted keywords because they could see the cause and effect: *I typed this, I got that.* The matching tab offered no such legibility.
+The matching algorithm actually found great candidates, but recruiters had no clue why any of them were showing up. On top of that, the page picked one of their open jobs at random on load, so the first screen usually felt wrong. Meanwhile, recruiters had spent years sharpening their Boolean search habits, where cause and effect were obvious: type a query, see who comes back, tweak a filter.
 
-The organizational assumption was "if we make it the default, people will use it." The data proved otherwise. Despite being the default tab, matched candidates drove just 10% of resume views. Millions of recruiters were clicking past it every single visit. The split was originally a technical compromise that became permanent, and recruiters were paying the price.
+Leadership had made "Matched Candidates" the default tab hoping people would just use it. They didn't. It drove only 10% of resume views. Two separate engineering systems had turned into two separate tabs, and recruiters were clicking past one of them every single day.
 
 <EnhancedOutcomeGrid
   outcomes={[
@@ -81,13 +81,13 @@ The organizational assumption was "if we make it the default, people will use it
 
 ### My role
 
-I led UX strategy and design for this initiative, partnering with product management and engineering to define the vision and ship the solution. I also led stakeholder alignment, helping leadership understand why certain metrics would shift as we fundamentally changed user behavior.
+I led UX strategy, research, and interaction design over six months, working closely with product management and engineering from discovery through launch. I also helped leadership shift away from tab-visit metrics so we could measure what happened once both tabs became one.
 
 ## Discovery
 
-Rather than starting with solutions, I dug into the behavioral data to understand *why* the current experience was failing. I combined analytics analysis with direct recruiter observation and interviews.
+I pulled the click data and watched recruiters work live to see why they kept bailing on the default tab.
 
-Recruiters weren't against getting help finding candidates. They were against not understanding where those candidates came from. This reframed the problem from feature adoption to trust, and it meant the fix wasn't to explain the algorithm better. It was to stop making recruiters think about it at all.
+Turns out recruiters actually wanted help finding candidates, as long as they could see what was driving the list and stay in control of it. Adding tooltips to explain the algorithm would still ask them to trust a black box. Folding job matching straight into the search bar they already used solved the real problem.
 
 <EnhancedOutcomeGrid
   outcomes={[
@@ -110,50 +110,43 @@ Recruiters weren't against getting help finding candidates. They were against no
 
 ### The gentle prompt pattern
 
-We needed recruiters to use the matching system, but we couldn't ask them to trust it. Years of opaque recommendations had eroded that trust. So instead of making the matching system a separate choice, I designed it as a natural consequence of the actions recruiters already wanted to take.
+Years of mystery recommendations had burned through recruiters' patience for anything labeled as an algorithmic pick. Forcing a job selection up front would have triggered the same pushback, so I stopped treating matching like a separate destination and made it an optional piece of regular search.
 
-The first thing recruiters see in the new experience is a prompt to "add your job." But it's a suggestion, not a requirement. If they skip it, the typeahead suggests their open jobs before keyword suggestions. This means job context gets attached naturally during search, without forcing anyone.
+When recruiters open the bar, a light prompt invites them to "add your job," while still letting them ignore it and type keywords right away. Even if they skip it, autocomplete suggests their open roles ahead of generic keywords, making it easy to drop a job into a search mid-query.
 
 ![Two views of the unified search bar: a tooltip announcing the new feature, and a search for nurse showing job posting suggestions and keyword autocomplete](/images/case-studies/indeed-searchexamples.png)
 
-The critical nuance: when a recruiter attaches a job, the system quietly blends matched candidates into the keyword results. The recruiter doesn't see a separate "recommended" section. They just see better candidates. Over time, they learn through their own experience that searches with a job attached produce better results.
-
-
 ### The visual builder pattern
 
-Jobs appear as pills in the search bar, making it easy to add or remove context. This pattern felt immediately familiar to recruiters (similar to email address fields) and created a clear visual connection between inputs and results. It also scaled well for future features. We could add other context types like skills, location, or experience level using the same pill pattern.
+The other blocker was trust: recruiters bailed on the old tab because they couldn't tell what was driving the list. Representing an attached job as a removable pill inside the search bar, just like a recipient in an email field, gave them visible control. Recruiters can see right away which role is shaping their results and clear it with one click.
 
 ### Getting buy-in
 
-The hardest part of this project wasn't the design. It was convincing stakeholders that the best way to increase adoption of the matching system was to stop showcasing it. The engineering team had invested years in the algorithm, and removing its dedicated tab felt like a step backward. Leadership worried that engagement with matched candidates would drop even further.
+The toughest part was getting the team comfortable removing the dedicated matching tab. Engineering had poured years into that algorithm, and leadership worried that taking away its front-and-center tab would make engagement drop even further.
 
-The 10% stat did the heavy lifting. It was hard to argue that the current approach was working when 90% of recruiters were ignoring it. Once the team saw the behavioral data, they aligned on the approach: we weren't removing the matching algorithm. We were removing the barrier to its adoption.
+Putting the 10% resume-view number on the table changed the room. Keeping matching walled off in its own tab was starving it of traffic. Once we agreed to track positive candidate responses instead of tab clicks, product, engineering, and design were all pulling in the same direction.
 
 ## Solution
 
 ### How it worked
 
-We replaced the two-tab system with a single search interface. Recruiters can now add job context, keywords, or both in one place. The system blends matched and keyword results together.
+We replaced the two tabs with one unified search bar where recruiters can enter keywords, attach an open job, or combine both.
 
 ![The redesigned Smart Sourcing landing page with unified search bar, Add your job pill, three active Registered Nurse postings with View matches links, and recent searches](/images/case-studies/indeed-omni.png)
 
-When recruiters attached a job to their search, the system used that job's requirements to surface matched candidates *alongside* their keyword results. But it didn't label them as "recommended by our algorithm." They just appeared as relevant candidates.
-
-Recruiters noticed that searches with a job attached consistently produced better candidates, and they started attaching jobs more frequently on their own. They built trust in the matching system through their own experience, without us ever asking them to.
+When a job pill is attached, search weighs the role's requirements alongside the recruiter's keywords and mixes matched candidates straight into one ranked list. Recruiters search the way they always have, and because the active job stays visible in the bar, they started attaching roles on their own whenever they wanted stronger matches.
 
 ### Designing for the future of search
 
-I also designed the unified search as scaffolding for natural language search.
+The same pill architecture also set up the product for natural-language search.
 
-The old two-tab system locked recruiters into Boolean queries and rigid keyword fields. The new unified interface, with its visual builder pattern and contextual job pills, was built to evolve. The same search bar that today accepts keywords and job context could tomorrow accept a plain English query like "senior React engineer in Austin with healthcare experience." The structure was already there.
-
-Recruiter search was clearly heading toward more conversational, LLM-powered interactions. I wanted to make sure the interface we shipped today wouldn't need to be torn down and rebuilt when that future arrived.
+The old two-tab layout locked recruiters into rigid keyword fields and Boolean syntax. With editable context pills already shipped, the bar could take a plain-English query like "senior React engineer in Austin with healthcare experience" and parse it into removable pills for role, location, experience, and credentials without throwing away the existing UI.
 
 ![The future natural language search showing a plain English query for a nurse practitioner parsed into colored pills for role, location, experience, and credentials, with matched candidate results below](/images/case-studies/indeed-omnifuture.png)
 
 ## Results
 
-By removing the forced choice and making the matching invisible, we saw improvements across the entire recruiting funnel.
+Merging the two tabs lifted recruiter results across the board.
 
 <EnhancedOutcomeGrid
   outcomes={[
@@ -173,12 +166,8 @@ By removing the forced choice and making the matching invisible, we saw improvem
   animateOnScroll={false}
 />
 
-The increase in positive connections, particularly for searches with a job attached, showed that recruiters were discovering the value of the matching system through their own experience. They weren't told the algorithm was better. They saw it for themselves.
-
-### What recruiters said
-
-* "The changes are definitely an improvement. It's a lot more streamlined."
+Jobs receiving positive candidate responses rose 29%, with the biggest gains on searches where recruiters attached a job. As one recruiter put it in feedback: "The changes are definitely an improvement. It's a lot more streamlined."
 
 ### What I learned
 
-Every time we put the matching algorithm in a separate tab or tried to explain why it was better, we were reminding users that they were supposed to trust something they didn't understand. When we made the matching just another part of the results, recruiters formed their own positive associations through experience. Sometimes the best way to build trust in a system is to stop asking for it.
+Putting an algorithm in its own tab asks people to trust a black box before they've seen it work. Tucking matching into a search bar recruiters already used, and letting them add or remove a job with one click, let them discover how good it was on their own.
