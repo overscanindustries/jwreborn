@@ -39,7 +39,7 @@
   
     <link rel="canonical" href="https://joshux.com/unspooled/">
     <meta property="og:url" content="https://joshux.com/unspooled/">
-    <meta property="og:image" content="https://joshux.com/unspooled/preview.png?v=f8a1b85aa7d0">
+    <meta property="og:image" content="https://joshux.com/unspooled/preview.png?v=9a104759f50f">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Monthly plays by artist, Feb 2005 — Dec 2026.">
@@ -1134,6 +1134,27 @@
         font-size: 10px;
       }
     }
+    #scaleControls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    #all:disabled {
+      display: none;
+    }
+    #scaleToggle {
+      color: var(--red);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    #scaleToggle:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 700px) {
+      #scaleControls {
+        gap: 8px;
+      }
+    }
   </style>
   <main id="top">
     <nav>
@@ -1183,8 +1204,11 @@
     <div id="timeline">
       <div class="line">
         <small class="red">Timeline</small
-        ><span id="read" aria-live="polite"></span
-        ><button id="all" class="mono">All artists ↺</button>
+        ><span id="read" aria-live="polite"></span>
+        <div id="scaleControls">
+          <button id="all" class="mono">All artists ↺</button
+          ><button id="scaleToggle" class="mono"></button>
+        </div>
       </div>
       <div
         id="chart"
@@ -1376,6 +1400,11 @@
     let lineup = d.bands;
     let selected = null,
       focusMonth = null;
+    let fullScale = false;
+    $("scaleToggle").onclick = () => {
+      fullScale = !fullScale;
+      river();
+    };
     function river() {
       const names = selected ? [selected] : lineup,
         values = names.map((n) => d.series[n]);
@@ -1394,9 +1423,27 @@
       const sums = values[0].map((_, i) =>
           values.reduce((s, a) => s + a[i], 0),
         ),
-        scale = (H - 55) / Math.max(1, ...sums);
+        // Keep the usual months legible. Only the rendered heights are capped.
+        ranked = [...sums].sort((a, b) => b - a),
+        maximum = Math.max(1, ranked[0]),
+        typical = ranked[selected ? 1 : Math.floor(n * 0.01)],
+        limit =
+          typical && maximum > typical * (selected ? 3 : 1.25)
+            ? typical
+            : maximum,
+        ceiling = fullScale ? maximum : limit,
+        scales = sums.map((total) => (H - 55) / Math.max(ceiling, total));
+      const toggle = $("scaleToggle");
+      toggle.hidden = limit === maximum;
+      toggle.textContent = fullScale
+        ? "Zoom in"
+        : "↑ Peaks capped · Full scale";
+      toggle.title = fullScale
+        ? "Zoom in on typical months"
+        : "Show full peaks above " + fmt(limit) + " monthly plays";
+
       const x = (i) => ((i + 0.5) * W) / n;
-      let y = sums.map((v) => (H - 24 + v * scale) / 2);
+      let y = sums.map((v, i) => (H - 24 + v * scales[i]) / 2);
       for (let i = 0; i < n; i++) {
         const m = d.first + i;
         if (m % 12 === 0 || !i) {
@@ -1444,7 +1491,7 @@
         return path;
       }
       const paths = values.map((a, k) => {
-        const upper = y.map((v, i) => v - a[i] * scale);
+        const upper = y.map((v, i) => v - a[i] * scales[i]);
         const path = shape("path", {
           d: curve(y, false) + curve(upper, true) + "Z",
           fill: inks[lineup.indexOf(names[k])] || inks[0],
@@ -1452,6 +1499,18 @@
         centers.push(upper.map((v, i) => (v + y[i]) / 2));
         y = upper;
         return path;
+      });
+      sums.forEach((total, i) => {
+        if (total > ceiling)
+          shape("text", {
+            x: x(i),
+            y: 12,
+            "text-anchor": "middle",
+            "font-size": 15,
+            "font-weight": 700,
+            fill: "var(--red)",
+            "aria-hidden": true,
+          }).textContent = "↑";
       });
       const keys = Array.from(legend.children);
       let lit;
@@ -1494,7 +1553,7 @@
               : "No plays by featured artists");
         $("openMonth").href = "#month-" + iso(d.first + i);
         $("openMonth").textContent = "Explore " + month(d.first + i) + " →";
-        $("read").textContent = label;
+        $("read").textContent = label + (sums[i] > ceiling ? " ↑" : "");
         chart.setAttribute("aria-valuetext", label);
         chart.setAttribute("aria-valuenow", i);
         pointer.setAttribute("x1", x(i));
@@ -1545,8 +1604,7 @@
           show(next);
         }
       };
-      const peak = Math.max(...values.map((a) => Math.max(...a)));
-      show(focusMonth ?? values.find((a) => a.includes(peak)).indexOf(peak));
+      show(focusMonth ?? sums.indexOf(ceiling));
     }
     function trace(name) {
       selected = name;
