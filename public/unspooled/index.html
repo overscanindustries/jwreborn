@@ -1155,6 +1155,121 @@
         gap: 8px;
       }
     }
+    #browse {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 9px 0;
+      gap: 8px;
+    }
+    #period {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #period button {
+      width: 36px;
+      height: 38px;
+      font-size: 23px;
+    }
+    #period button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    #yearPick {
+      font: bold 20px Arial;
+      letter-spacing: -0.04em;
+      border: 0;
+      padding: 5px 0;
+      text-align: center;
+    }
+    #overview {
+      position: relative;
+      cursor: crosshair;
+      touch-action: pan-y;
+      user-select: none;
+      overflow: hidden;
+      margin-top: 14px;
+      padding-bottom: 22px;
+    }
+    #mini {
+      display: block;
+      width: 100%;
+      height: 64px;
+      background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+      pointer-events: none;
+    }
+    #windowBox {
+      position: absolute;
+      top: 0;
+      height: 64px;
+      border: 2px solid var(--ink);
+      cursor: grab;
+      box-shadow: 0 0 0 1500px color-mix(in srgb, var(--paper) 50%, transparent);
+    }
+    #overview:active,
+    #windowBox:active {
+      cursor: grabbing;
+    }
+    #overview small {
+      position: absolute;
+      bottom: 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+    #overview small:last-child {
+      right: 0;
+    }
+    #overview small:nth-last-child(2) {
+      left: 50%;
+      transform: translateX(-50%);
+      text-transform: none;
+      white-space: nowrap;
+    }
+    #chart svg {
+      overflow: hidden;
+    }
+    @media (max-width: 700px) {
+      #period {
+        gap: 0;
+      }
+      #period button {
+        width: 28px;
+        font-size: 18px;
+      }
+      #ranges {
+        gap: 10px;
+      }
+      #ranges button {
+        font-size: 12px;
+      }
+      #yearPick {
+        font-size: 16px;
+      }
+      #mini,
+      #windowBox {
+        height: 48px;
+      }
+      #overview small {
+        font-size: 10px;
+      }
+      #read {
+        min-height: 20px;
+      }
+    }
+    @media (max-width: 370px) {
+      #ranges {
+        gap: 6px;
+      }
+      #ranges button {
+        font-size: 11px;
+      }
+      #period button {
+        width: 24px;
+      }
+    }
   </style>
   <main id="top">
     <nav>
@@ -1202,6 +1317,17 @@
       </div>
     </header>
     <div id="timeline">
+      <div id="browse">
+        <div id="period">
+          <button id="earlier" aria-label="One year earlier">←</button
+          ><select id="yearPick" aria-label="Jump to year"></select
+          ><button id="later" aria-label="One year later">→</button>
+        </div>
+        <div class="switch" id="ranges">
+          <button>1 year</button><button>3 years</button
+          ><button>All years</button>
+        </div>
+      </div>
       <div class="line">
         <small class="red">Timeline</small
         ><span id="read" aria-live="polite"></span>
@@ -1216,6 +1342,17 @@
         role="slider"
         aria-label="Monthly artist plays. Use arrow keys to preview a month and Enter to open monthly details."
       ></div>
+      <div
+        id="overview"
+        tabindex="0"
+        role="slider"
+        aria-label="Timeline range, drag or use arrow keys to move by year"
+      >
+        <svg id="mini" aria-hidden="true"></svg>
+        <div id="windowBox"></div>
+        <small id="miniStart"></small><small>Drag or tap to browse</small
+        ><small id="miniEnd"></small>
+      </div>
       <div id="shiftRail" aria-label="Taste shifts"></div>
       <div id="jump">
         <a id="openMonth"></a>
@@ -1400,12 +1537,110 @@
     let lineup = d.bands;
     let selected = null,
       focusMonth = null;
+    const firstYear = Math.floor(d.first / 12),
+      endYear = Math.floor((d.first + d.months.length - 1) / 12);
+    const spans = [1, 3, 0],
+      overview = $("overview"),
+      windowBox = $("windowBox");
+    let span = matchMedia("(max-width:700px)").matches ? 1 : 3;
+    let year = firstYear,
+      lo = 0,
+      hi = d.months.length;
+    const clampYear = (y) =>
+      Math.min(Math.max(firstYear, endYear - span + 1), Math.max(firstYear, y));
+    function navigate(y, length = span, focus = null) {
+      span = length;
+      year = span ? clampYear(y) : firstYear;
+      lo = Math.max(0, year * 12 - d.first);
+      hi = span
+        ? Math.min(d.months.length, (year + span) * 12 - d.first)
+        : d.months.length;
+      focusMonth = focus;
+      river();
+    }
+    function chooseSpan(length) {
+      const center = Math.floor((d.first + focusMonth) / 12);
+      navigate(center - Math.floor(length / 2), length, focusMonth);
+    }
+    Array.from($("ranges").children).forEach(
+      (b, i) => (b.onclick = () => chooseSpan(spans[i])),
+    );
+    $("earlier").onclick = () => navigate(year - 1);
+    $("later").onclick = () => navigate(year + 1);
+    $("yearPick").onchange = (e) => navigate(+e.target.value, span || 1);
+    function controls() {
+      const picker = $("yearPick");
+      if (picker.dataset.span !== String(span)) {
+        picker.dataset.span = span;
+        picker.replaceChildren();
+        if (!span) picker.add(new Option(firstYear + " – " + endYear, ""));
+        for (let y = firstYear; y <= (span ? clampYear(endYear) : endYear); y++)
+          picker.add(
+            new Option(
+              span > 1
+                ? y + " – " + Math.min(endYear, y + span - 1)
+                : String(y),
+              y,
+            ),
+          );
+      }
+      picker.value = span ? String(year) : "";
+      $("earlier").disabled = !span || year === firstYear;
+      $("later").disabled = !span || hi === d.months.length;
+      Array.from($("ranges").children).forEach((b, i) =>
+        b.setAttribute("aria-pressed", spans[i] === span),
+      );
+      overview.hidden = !span;
+      windowBox.style.left = (lo / d.months.length) * 100 + "%";
+      windowBox.style.width = ((hi - lo) / d.months.length) * 100 + "%";
+      overview.setAttribute("aria-valuemin", firstYear);
+      overview.setAttribute("aria-valuemax", clampYear(endYear));
+      overview.setAttribute("aria-valuenow", year);
+      overview.setAttribute("aria-valuetext", picker.selectedOptions[0].text);
+    }
+    let dragOffset = 0;
+    function moveWindow(e) {
+      const box = overview.getBoundingClientRect();
+      const position = ((e.clientX - box.left) / box.width) * d.months.length;
+      if (e.type === "pointerdown") {
+        overview.setPointerCapture(e.pointerId);
+        dragOffset =
+          position >= lo && position < hi
+            ? d.first + position - year * 12
+            : span * 6;
+      }
+      const next = clampYear(
+        Math.round((d.first + position - dragOffset) / 12),
+      );
+      if (next !== year) navigate(next);
+    }
+    overview.onpointerdown = moveWindow;
+    overview.onpointermove = (e) => {
+      if (overview.hasPointerCapture(e.pointerId)) moveWindow(e);
+    };
+    overview.onkeydown = (e) => {
+      const y = {
+        ArrowLeft: year - 1,
+        ArrowRight: year + 1,
+        Home: firstYear,
+        End: endYear,
+      }[e.key];
+      if (y !== undefined) {
+        e.preventDefault();
+        navigate(y);
+      }
+    };
+
+    $("miniStart").textContent = firstYear;
+    $("miniEnd").textContent = endYear;
     let fullScale = false;
     $("scaleToggle").onclick = () => {
       fullScale = !fullScale;
       river();
     };
     function river() {
+      controls();
+
       const names = selected ? [selected] : lineup,
         values = names.map((n) => d.series[n]);
       const n = values[0].length;
@@ -1424,11 +1659,11 @@
           values.reduce((s, a) => s + a[i], 0),
         ),
         // Keep the usual months legible. Only the rendered heights are capped.
-        ranked = [...sums].sort((a, b) => b - a),
+        ranked = sums.slice(lo, hi).sort((a, b) => b - a),
         maximum = Math.max(1, ranked[0]),
-        typical = ranked[selected ? 1 : Math.floor(n * 0.01)],
+        typical = ranked[selected || span ? 1 : Math.floor(n * 0.01)],
         limit =
-          typical && maximum > typical * (selected ? 3 : 1.25)
+          typical && maximum > typical * (selected ? 3 : span ? 2 : 1.25)
             ? typical
             : maximum,
         ceiling = fullScale ? maximum : limit,
@@ -1436,16 +1671,43 @@
       const toggle = $("scaleToggle");
       toggle.hidden = limit === maximum;
       toggle.textContent = fullScale
-        ? "Zoom in"
+        ? "Cap peaks"
         : "↑ Peaks capped · Full scale";
       toggle.title = fullScale
         ? "Zoom in on typical months"
         : "Show full peaks above " + fmt(limit) + " monthly plays";
 
-      const x = (i) => ((i + 0.5) * W) / n;
+      const x = (i) => ((i - lo + 0.5) * W) / (hi - lo);
       let y = sums.map((v, i) => (H - 24 + v * scales[i]) / 2);
-      for (let i = 0; i < n; i++) {
+      for (let i = lo; i < hi; i++) {
         const m = d.first + i;
+        if (span) {
+          const jan = m % 12 === 0 || i === lo;
+          const step = span === 1 ? 1 : W < 600 ? 12 : 3;
+          if (jan || m % step === 0) {
+            shape("line", {
+              x1: x(i),
+              x2: x(i),
+              y1: 0,
+              y2: H - 24,
+              stroke: jan && span > 1 ? "var(--line)" : "var(--grid)",
+            });
+            shape("text", {
+              x: span === 1 ? x(i) : Math.max(17, x(i)),
+              y: H - 4,
+              "text-anchor": "middle",
+              "font-size": 11,
+              "font-family": "monospace",
+              fill: jan ? "var(--ink)" : "var(--muted)",
+            }).textContent =
+              span === 1
+                ? month(m).slice(0, 3)
+                : jan
+                  ? Math.floor(m / 12)
+                  : month(m).slice(0, 3);
+          }
+          continue;
+        }
         if (m % 12 === 0 || !i) {
           const year = Math.floor(m / 12);
           if (i && year % (W < 600 ? 4 : W < 960 ? 2 : 1)) continue;
@@ -1467,10 +1729,10 @@
         }
       }
       function curve(a, rev) {
-        let i = rev ? n - 1 : 0,
+        let i = rev ? hi - 1 : lo,
           step = rev ? -1 : 1,
           path = (rev ? "L" : "M") + x(i) + " " + a[i];
-        for (let k = 1; k < n; k++) {
+        for (let k = 1; k < hi - lo; k++) {
           const j = i + step,
             m = (x(i) + x(j)) / 2;
           path +=
@@ -1500,7 +1762,33 @@
         y = upper;
         return path;
       });
+      if (span) {
+        // The overview retains one scale across the entire archive.
+        const mini = $("mini");
+        mini.replaceChildren();
+        mini.setAttribute("viewBox", "0 0 " + n + " 64");
+        mini.setAttribute("preserveAspectRatio", "none");
+        const cap = Math.max(
+          1,
+          [...sums].sort((a, b) => b - a)[Math.floor(n * 0.01)],
+        );
+        let base = sums.map((v) => 32 + 28 * Math.min(1, v / cap));
+        values.forEach((a, k) => {
+          const top = base.map(
+            (v, i) => v - (56 * a[i]) / Math.max(cap, sums[i]),
+          );
+          const points = base
+            .map((v, i) => i + 0.5 + "," + v)
+            .concat(top.map((v, i) => i + 0.5 + "," + v).reverse());
+          vector(mini, "polygon", {
+            points: points.join(" "),
+            fill: paths[k].getAttribute("fill"),
+          });
+          base = top;
+        });
+      }
       sums.forEach((total, i) => {
+        if (i < lo || i >= hi) return;
         if (total > ceiling)
           shape("text", {
             x: x(i),
@@ -1537,7 +1825,7 @@
         stroke: "var(--paper)",
       });
       function show(i, k = -1) {
-        focusMonth = Math.max(0, Math.min(n - 1, i));
+        focusMonth = Math.max(lo, Math.min(hi - 1, i));
         i = focusMonth;
         highlight(k);
         const best =
@@ -1561,12 +1849,14 @@
         dot.setAttribute("cx", x(i));
         dot.setAttribute("cy", centers[names.indexOf(who)][i]);
       }
-      chart.setAttribute("aria-valuemin", 0);
-      chart.setAttribute("aria-valuemax", n - 1);
+      chart.setAttribute("aria-valuemin", lo);
+      chart.setAttribute("aria-valuemax", hi - 1);
       const preview = (e) =>
         show(
           Math.floor(
-            ((e.clientX - chart.getBoundingClientRect().left) * n) / W,
+            lo +
+              ((e.clientX - chart.getBoundingClientRect().left) * (hi - lo)) /
+                W,
           ),
           paths.indexOf(e.target),
         );
@@ -1575,8 +1865,8 @@
       keys.forEach((b, j) => {
         b.onmouseenter = b.onfocus = () => {
           if (selected) return;
-          const a = values[j];
-          show(a.indexOf(Math.max(...a)), j);
+          const a = values[j].slice(lo, hi);
+          show(lo + a.indexOf(Math.max(...a)), j);
         };
         b.onmouseleave = b.onblur = () => show(focusMonth);
       });
@@ -1596,18 +1886,37 @@
           ArrowDown: focusMonth - 1,
           ArrowRight: focusMonth + 1,
           ArrowUp: focusMonth + 1,
-          Home: 0,
-          End: n - 1,
+          Home: lo,
+          End: hi - 1,
         }[e.key];
         if (next !== undefined) {
           e.preventDefault();
           show(next);
         }
       };
-      show(focusMonth ?? sums.indexOf(ceiling));
+      if (!ranked[0])
+        shape("text", {
+          x: W / 2,
+          y: H / 2,
+          "text-anchor": "middle",
+          fill: "var(--muted)",
+          "font-size": 13,
+        }).textContent = selected
+          ? "No plays for " + selected
+          : "No plays by featured artists";
+      show(focusMonth ?? (ranked[0] ? sums.indexOf(ceiling, lo) : lo));
     }
     function trace(name) {
       selected = name;
+      if (name && span && !d.series[name].slice(lo, hi).some(Boolean)) {
+        const a = d.series[name];
+        const peak = a.indexOf(Math.max(...a));
+        navigate(
+          Math.floor((d.first + peak) / 12) - Math.floor(span / 2),
+          span,
+          peak,
+        );
+      }
       focusMonth = null;
       for (const b of legend.children) {
         b.classList.toggle("active", b.textContent === name);
@@ -2067,6 +2376,18 @@ lifetimes();
 
     $("all").disabled = true;
     $("all").textContent = "Monthly plays";
+    // Center on the busiest uncapped month of the yearly leaders.
+    const volumes = d.months.map((_, i) =>
+      lineup.reduce((total, a) => total + d.series[a][i], 0),
+    );
+    const opening = volumes.indexOf(
+      [...volumes].sort((a, b) => b - a)[Math.floor(volumes.length * 0.01)],
+    );
+    navigate(
+      Math.floor((d.first + opening) / 12) - Math.floor(span / 2),
+      span,
+      opening,
+    );
     updateTheme(root.dataset.theme === "dark");
 
     requestAnimationFrame(openHash);
