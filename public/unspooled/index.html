@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="Two decades of listening, from Boards of Canada to Weval."
+    content="Listening history by month, artist and track."
   />
   <meta name="referrer" content="no-referrer" />
   <meta
@@ -12,10 +12,10 @@
     content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
   />
   <meta name="color-scheme" content="light dark" />
-  <meta property="og:title" content="Unspooled — A life in music" />
+  <meta property="og:title" content="Unspooled" />
   <meta
     property="og:description"
-    content="Twenty-one years of music in twelve chapters, from Boards of Canada to Weval."
+    content="Listening history by month, artist and track."
   />
   <meta property="og:type" content="website" />
   <link
@@ -39,12 +39,12 @@
   
     <link rel="canonical" href="https://joshux.com/unspooled/">
     <meta property="og:url" content="https://joshux.com/unspooled/">
-    <meta property="og:image" content="https://joshux.com/unspooled/preview.png">
+    <meta property="og:image" content="https://joshux.com/unspooled/preview.png?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Colored waves show two decades of listening, with Glass Animals peaking in September 2016.">
+    <meta property="og:image:alt" content="Monthly plays by artist, February 2005 to January 2026.">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Unspooled — A life in music</title>
+    <title>Unspooled</title>
   <style>
     * {
       box-sizing: border-box;
@@ -547,13 +547,13 @@
     <header>
       <h1>Unspooled</h1>
       <div>
-        <p>A life in music</p>
+        <p id="span"></p>
         <small id="stats"></small>
       </div>
     </header>
     <div id="timeline">
       <div class="line">
-        <small class="red" id="span"></small
+        <small class="red">Timeline</small
         ><span id="read" aria-live="polite"></span
         ><button id="all" class="mono">All artists ↺</button>
       </div>
@@ -573,8 +573,8 @@
       <div class="line">
         <h2>Chapters</h2>
         <p>
-          From Boards of Canada to Weval, in twelve chapters. Each tracklist
-          features six of the most played songs, one per artist.
+          Each chapter marks a shift in listening habits. The tracklist shows
+          the six most played songs, limited to one per artist.
         </p>
       </div>
       <div id="shelf"></div>
@@ -592,14 +592,13 @@
       <div class="line">
         <h2>Connections</h2>
         <p>
-          Each ribbon connects two artists heard on the same day. Wider ribbons
-          mean more days in common.
+          Ribbon width shows how many days both artists were played.
         </p>
       </div>
       <div id="map"></div>
     </section>
     <footer>
-      <span>Unspooled · A life in music</span><a href="#top">Back to top ↑</a>
+      <span>Unspooled</span><a href="#top">Back to top ↑</a>
     </footer>
   </main>
   <script>
