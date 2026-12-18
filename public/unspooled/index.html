@@ -161,6 +161,20 @@
       margin-top: 22px;
       font-size: 14px;
     }
+    #chart line,
+    #chart circle,
+    #chart text {
+      pointer-events: none;
+    }
+    #legend button.tracing {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #chart path {
+        transition: opacity 120ms ease-out;
+      }
+    }
     #legend i {
       display: inline-block;
       width: 11px;
@@ -551,8 +565,7 @@
       ></div>
       <div id="chapterRail" aria-label="Chapters"></div>
       <div id="jump">
-        <a href="#spread" id="openChapter"></a
-        ><small>Featured artists</small>
+        <a href="#spread" id="openChapter"></a><small>Featured artists</small>
       </div>
       <div id="legend"></div>
     </div>
@@ -566,7 +579,12 @@
       </div>
       <div id="shelf"></div>
       <div id="spread">
-        <div><div id="cover"></div><small style="display:block;margin-top:10px;color:var(--muted)">Listening volume · Left to right, top to bottom</small></div>
+        <div>
+          <div id="cover"></div>
+          <small style="display: block; margin-top: 10px; color: var(--muted)"
+            >Listening volume · Left to right, top to bottom</small
+          >
+        </div>
         <div id="notes" aria-live="polite"></div>
       </div>
     </section>
@@ -574,8 +592,8 @@
       <div class="line">
         <h2>Connections</h2>
         <p>
-          Each ribbon connects two artists heard on the same day.
-          Wider ribbons mean more days in common.
+          Each ribbon connects two artists heard on the same day. Wider ribbons
+          mean more days in common.
         </p>
       </div>
       <div id="map"></div>
@@ -720,15 +738,29 @@
         }
         return path;
       }
-      values.forEach((a, k) => {
+      const paths = values.map((a, k) => {
         const upper = y.map((v, i) => v - a[i] * scale);
-        shape("path", {
+        const path = shape("path", {
           d: curve(y, false) + curve(upper, true) + "Z",
           fill: inks[d.bands.indexOf(names[k])] || inks[0],
         });
         centers.push(upper.map((v, i) => (v + y[i]) / 2));
         y = upper;
+        return path;
       });
+      const keys = Array.from(legend.children);
+      let lit;
+      function highlight(k = -1) {
+        if (lit === k) return;
+        lit = k;
+        paths.forEach(
+          (p, j) => (p.style.opacity = k < 0 || j === k ? "1" : "0.18"),
+        );
+        keys.forEach((b, j) =>
+          b.classList.toggle("tracing", k >= 0 && names[k] === d.bands[j]),
+        );
+      }
+      highlight();
       const pointer = shape("line", {
         y1: 0,
         y2: H - 24,
@@ -740,18 +772,20 @@
         fill: "var(--ink)",
         stroke: "var(--paper)",
       });
-      function show(i) {
+      function show(i, k = -1) {
         focusMonth = Math.max(0, Math.min(n - 1, i));
         i = focusMonth;
-        const best = Math.max(...values.map((a) => a[i])),
-          who = names[values.findIndex((a) => a[i] === best)];
+        highlight(k);
+        const best =
+            k >= 0 ? values[k][i] : Math.max(...values.map((a) => a[i])),
+          who = names[k >= 0 ? k : values.findIndex((a) => a[i] === best)];
         const label =
           month(d.first + i) +
           " · " +
           (best
             ? who + " · " + fmt(best) + (best === 1 ? " play" : " plays")
-            : selected
-              ? selected + " · 0 plays"
+            : selected || k >= 0
+              ? who + " · 0 plays"
               : "No plays by featured artists");
         const chapterIndex = d.chapters.findIndex((c) => c.last >= d.first + i);
         mark(chapterIndex);
@@ -770,8 +804,18 @@
           Math.floor(
             ((e.clientX - chart.getBoundingClientRect().left) * n) / W,
           ),
+          paths.indexOf(e.target),
         );
+      chart.onpointerleave = () => show(focusMonth);
       chart.onpointermove = preview;
+      keys.forEach((b, j) => {
+        b.onmouseenter = b.onfocus = () => {
+          if (selected) return;
+          const a = values[j];
+          show(a.indexOf(Math.max(...a)), j);
+        };
+        b.onmouseleave = b.onblur = () => show(focusMonth);
+      });
       chart.onclick = (e) => {
         // A tap may arrive without any preceding pointer movement.
         if (e.detail || e.clientX) preview(e);
