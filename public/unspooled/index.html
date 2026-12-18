@@ -147,7 +147,7 @@
     }
     #chart {
       position: relative;
-      cursor: crosshair;
+      cursor: pointer;
     }
     #chart svg {
       width: 100%;
@@ -547,7 +547,7 @@
         id="chart"
         tabindex="0"
         role="slider"
-        aria-label="Explore monthly artist peaks"
+        aria-label="Monthly artist plays. Use arrow keys to preview a month and Enter to open its chapter."
       ></div>
       <div id="chapterRail" aria-label="Chapters"></div>
       <div id="jump">
@@ -765,16 +765,35 @@
       }
       chart.setAttribute("aria-valuemin", 0);
       chart.setAttribute("aria-valuemax", n - 1);
-      chart.onpointermove = chart.onclick = (e) =>
+      const preview = (e) =>
         show(
           Math.floor(
             ((e.clientX - chart.getBoundingClientRect().left) * n) / W,
           ),
         );
+      chart.onpointermove = preview;
+      chart.onclick = (e) => {
+        // A tap may arrive without any preceding pointer movement.
+        if (e.detail || e.clientX) preview(e);
+        go(highlighted);
+      };
       chart.onkeydown = (e) => {
-        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          show(focusMonth + (e.key === "ArrowLeft" ? -1 : 1));
+          go(highlighted);
+          return;
+        }
+        const next = {
+          ArrowLeft: focusMonth - 1,
+          ArrowDown: focusMonth - 1,
+          ArrowRight: focusMonth + 1,
+          ArrowUp: focusMonth + 1,
+          Home: 0,
+          End: n - 1,
+        }[e.key];
+        if (next !== undefined) {
+          e.preventDefault();
+          show(next);
         }
       };
       const peak = Math.max(...values.map((a) => Math.max(...a)));
