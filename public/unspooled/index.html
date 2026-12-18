@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="A life in music, told through artist waves, record sleeves and shared listening days."
+    content="Two decades of listening, from Boards of Canada to Weval."
   />
   <meta name="referrer" content="no-referrer" />
   <meta
@@ -15,7 +15,7 @@
   <meta property="og:title" content="Unspooled — A life in music" />
   <meta
     property="og:description"
-    content="Two decades of listening, in twelve record sleeves."
+    content="Twenty-one years of music in twelve chapters, from Boards of Canada to Weval."
   />
   <meta property="og:type" content="website" />
   <link
@@ -552,30 +552,30 @@
       <div id="chapterRail" aria-label="Chapters"></div>
       <div id="jump">
         <a href="#spread" id="openChapter"></a
-        ><small>Choose a chapter or isolate an artist below</small>
+        ><small>Featured artists</small>
       </div>
       <div id="legend"></div>
     </div>
     <section id="chapters">
       <div class="line">
-        <h2>Record sleeves</h2>
+        <h2>Chapters</h2>
         <p>
-          Each sleeve marks a shift in what I played. The ridges trace listening
-          volume over time. Pick a sleeve for six favorites from that chapter.
+          From Boards of Canada to Weval, in twelve chapters. Each tracklist
+          features six of the most played songs, one per artist.
         </p>
       </div>
       <div id="shelf"></div>
       <div id="spread">
-        <div id="cover"></div>
+        <div><div id="cover"></div><small style="display:block;margin-top:10px;color:var(--muted)">Listening volume · Left to right, top to bottom</small></div>
         <div id="notes" aria-live="polite"></div>
       </div>
     </section>
     <section id="connections">
       <div class="line">
-        <h2>Shared days</h2>
+        <h2>Connections</h2>
         <p>
-          Which artists kept turning up together? Follow a ribbon to see how
-          often both artists played on the same day.
+          Each ribbon connects two artists heard on the same day.
+          Wider ribbons mean more days in common.
         </p>
       </div>
       <div id="map"></div>
@@ -752,7 +752,7 @@
             ? who + " · " + fmt(best) + (best === 1 ? " play" : " plays")
             : selected
               ? selected + " · 0 plays"
-              : "No featured plays");
+              : "No plays by featured artists");
         const chapterIndex = d.chapters.findIndex((c) => c.last >= d.first + i);
         mark(chapterIndex);
         $("read").textContent = label;
@@ -788,7 +788,7 @@
         b.setAttribute("aria-pressed", String(b.textContent === name));
       }
       $("all").disabled = !selected;
-      $("all").textContent = selected ? "Show all ↺" : "Monthly plays";
+      $("all").textContent = selected ? "All artists ↺" : "Monthly plays";
       river();
     }
     d.bands.forEach((name, i) => {
@@ -934,6 +934,7 @@
           "red",
         ),
         el("h2", c.artist),
+        el("small", "Chapter " + pad(i) + " · Tracklist"),
       );
       c.hits.forEach(([a, t, n], k) => {
         const row = el("div", "", "track"),
@@ -1271,7 +1272,7 @@
         ? summary(edge)
         : a
           ? a.name + " · " + fmt(a.dayCount) + " listening days"
-          : "Choose an artist or a ribbon to explore";
+          : "Shared listening days";
     }
     function show(a, edge = null) {
       selected = a;
@@ -1286,10 +1287,10 @@
           "small",
           a
             ? fmt(a.count) + " plays · " + fmt(a.dayCount) + " days"
-            : "Most shared days",
+            : "Artist pairs",
           "red",
         ),
-        el("h2", a ? a.name : "In the same orbit"),
+        el("h2", a ? a.name : "Most days in common"),
       );
       const list = el("div", "", "am-list");
       panel.append(list);
@@ -1315,14 +1316,14 @@
         );
       if (a)
         panel.append(
-          button("Trace artist →", () => trace(a), "am-reset"),
+          button("View timeline →", () => trace(a), "am-reset"),
           button("All connections", () => show(null), "am-reset"),
         );
     }
     note.textContent =
       "Top " +
       rows.length +
-      " artists by plays, clockwise from noon by median listening day. Each artist contributes up to four strongest ties. Wider ribbons mean more UTC days together.";
+      " artists by play count, ordered clockwise by median listening date. Each artist contributes up to four pairings. Days follow UTC.";
     show(rows.includes(selected) ? selected : null);
   }
   layoutMap();
